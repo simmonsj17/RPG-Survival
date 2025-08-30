@@ -1,0 +1,215 @@
+CharacterClass
+
+A script class that is instanced for every Character in the game.
+
+A Character is a temporary vessel controlled by a Player or Unit.
+
+Can receive events sent with sm.event.sendToCharacter.
+Fields:
+Type	Name	Description
+Character	character	The Character game object belonging to this class instance.
+Network	network	A Network object that can be used to send messages between client and server.
+any	data	Data from the "data" json element.
+Common callbacks:
+
+    server_onCreate
+    client_onCreate
+    server_onDestroy
+    client_onDestroy
+    server_onRefresh
+    client_onRefresh
+    server_onFixedUpdate
+    client_onFixedUpdate
+    client_onUpdate
+    client_onClientDataUpdate
+
+Callbacks:
+
+    client_onProjectile
+    client_onMelee
+    client_onCollision
+    client_onGraphicsLoaded
+    client_onGraphicsUnloaded
+    client_onInteract
+    client_canInteract
+    client_onEvent
+
+server_onCreate(self) serverEventCallback
+
+Called when the scripted object is created. This occurs when a new object is built, spawned, or loaded from the save file.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+client_onCreate(self) clientEventCallback
+
+Called when the scripted object is created. This occurs when a new object is built, spawned, or loaded from the save file.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+server_onDestroy(self) serverEventCallback
+
+Called when the scripted object is destroyed.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+client_onDestroy(self) clientEventCallback
+
+Called when the scripted object is destroyed.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+server_onRefresh(self) serverEventCallback
+
+Called if the Lua script attached to the object is modified while the game is running.
+Note:
+
+This event requires Scrap Mechanic to be running with the '-dev' flag. This will allow scripts to automatically refresh upon changes.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+client_onRefresh(self) clientEventCallback
+
+Called if the Lua script attached to the object is modified while the game is running.
+Note:
+
+This event requires Scrap Mechanic to be running with the '-dev' flag. This will allow scripts to automatically refresh upon changes.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+server_onFixedUpdate(self, timeStep) serverEventCallback
+
+Called every game tick – 40 ticks a second. If the frame rate is lower than 40 fps, this event may be called twice.
+
+During a fixed update, physics and logic between interactables are updated.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+number	timeStep	The time period of a tick. (Is always 0.025, a 1/40th of a second.)
+client_onFixedUpdate(self, timeStep) clientEventCallback
+
+Called every game tick – 40 ticks a second. If the frame rate is lower than 40 fps, this event may be called twice.
+
+During a fixed update, physics and logic between interactables are updated.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+number	timeStep	The time period of a tick. (Is always 0.025, a 1/40th of a second.)
+client_onUpdate(self, deltaTime) clientEventCallback
+
+Called every frame.
+
+During a frame update, graphics, animations and effects are updated.
+Warning:
+
+Because of how frequent this event is called, the game's frame rate is greatly affected by the amount of code executed here.
+
+For any non-graphics related code, consider using client_onFixedUpdate instead.
+
+If the event is not in use, consider removing it from the script. (Event callbacks that are not implemented will not be called.)
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+number	deltaTime	Delta time since the last frame.
+client_onClientDataUpdate(self, data, channel) clientEventCallback
+
+Called when the client receives new client data updates from the server set with Network.setClientData.
+
+Data set in this way is persistent and the latest data will automatically be sent to new clients.
+
+The data will arrive after client_onCreate during the same tick.
+
+Channel 1 will be received before channel 2 if both are updated.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+any	data	Any lua object set with Network.setClientData
+integer	channel	Client data channel, 1 or 2. (default: 1)
+client_onProjectile(self, position, airTime, velocity, projectileName, shooter, damage, customData, normal, uuid) clientEventCallback
+
+Called when the Character is hit by a projectile.
+Note:
+
+If the shooter is destroyed before the hit lands, the shooter value will be nil.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+Vec3	position	The position in world space where the projectile hit the Character.
+number	airTime	The time, in seconds, that the projectile spent flying before the hit.
+Vec3	velocity	The velocity of the projectile at impact.
+string	projectileName	The name of the projectile. (Legacy, use uuid instead)
+Player/Shape/Harvestable/nil	shooter	The shooter, can be a Player, Shape, Harvestable or nil if unknown. Projectiles shot by a Unit will be nil on the client.
+number	damage	The damage value of the projectile.
+any	customData	A Lua object that can be defined at shoot time using sm.projectile.customProjectileAttack or an other custom version.
+Vec3	normal	The normal at the point of impact.
+Uuid	uuid	The uuid of the projectile.
+client_onMelee(self, position, attacker, damage, power, direction, normal) clientEventCallback
+
+Called when the Character is hit by a melee hit.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+Vec3	position	The position in world space where the Character was hit.
+Player/nil	attacker	The attacker. Can be a Player or nil if unknown. Attacks made by a Unit will be nil on the client.
+integer	damage	The damage value of the melee hit.
+number	power	The physical impact impact of the hit.
+Vec3	direction	The direction that the melee attack was made.
+Vec3	normal	The normal at the point of impact.
+client_onCollision(self, other, position, selfPointVelocity, otherPointVelocity, normal) clientEventCallback
+
+Called when the Character collides with another object.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+Shape/Character/Harvestable/Lift/nil	other	The other object. Nil if terrain.
+Vec3	position	The position in world space where the collision occurred.
+Vec3	selfPointVelocity	The velocity that that the Character had at the point of collision.
+Vec3	otherPointVelocity	The velocity that that the other object had at the point of collision.
+Vec3	normal	The collision normal between the Character and the other other object.
+client_onGraphicsLoaded(self) clientEventCallback
+
+Called when graphics are loaded for the Character.
+
+After this; graphics related functions can be called, like accessing animations.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+client_onGraphicsUnloaded(self) clientEventCallback
+
+Called when graphics are unloaded for the Character.
+
+After this; graphics related functions no longer has an effect or will fail.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+client_onInteract(self, character, state) clientEventCallback
+
+Called when a Player is interacting with the Character by pressing the 'Use' key (default 'E').
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+Character	character	The Character of the Player that is interacting with this Character.
+boolean	state	The interaction state. Always true. The CharacterClass only receives the key down event.
+client_canInteract(self, character) clientEventCallback
+
+Called to check whether the Character can be interacted with at this moment.
+Note:
+
+This callback is also responsible for updating interaction text shown to the player using sm.gui.setInteractionText.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+Character	character	The Character of the Player that is looking at this Character.
+Returns:
+Type	Description
+boolean	A boolean indicating whether the characer can be interacted with or not. (Defaults to true if client_onInteract is implemented, otherwise false)
+client_onEvent(self, event) clientEventCallback
+
+Called when the Character receives an event from Player.sendCharacterEvent or Unit.sendCharacterEvent.
+
+This is usually for triggering animations on the character.
+
+For more extensive events, see sm.event.sendToCharacter.
+Parameters:
+Type	Name	Description
+table	self	The class instance.
+string	event	The event name.

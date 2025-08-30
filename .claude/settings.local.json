@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game\\managers/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game\\units/**)",
+      "Read(C:\\Program Files (x86)\\Steam\\steamapps\\common\\Scrap Mechanic\\Survival\\Scripts\\game\\units/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

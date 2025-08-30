@@ -1,0 +1,13 @@
+Mod features
+Level System, enemy kills grants exp depending on difficulty of enemy
+Basic EXP bar on Hud
+Basic Gui to add stat points and see unlocked passive skills
+Progress saved between sessions
+lvl 20 cap, 5 stat points per level, passive skills at stat point milestones (10, 20, 35), stats are strength, vitality, dexterity, and mechanic.
+Custom Survival Game
+Multiplayer compatible all players level up
+Per stat increase: Strength increases melee damage, Vitality increases max hp, Dexterity increases melee speed, Mechanic increases weapon fire rate.
+Passive skills: Strength(Str) 10 increase jump height, Str 20 faster tumble/recovery speed, Str 35 melee attack gains knockback to all enemies.
+Vitality(Vit) 10 health regen +5%, Vit 20 increased healing from food, Vit 35 health regen +10%
+Dexterity(Dex) 10 movement speed +5%, Dex 20 increase refine speed +20%, Dex 35 movement speed +10%
+Mechanic(Mec) 10 reduced crafting cost 10%, Mec 20 Increased resource harvesting +20%, Mec 35 gain instant crafting. 

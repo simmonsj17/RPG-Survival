@@ -1,0 +1,48 @@
+# Scrap Mechanic Mod .gitignore
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Log files
+*.log
+
+# Cache files
+*.cache
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+
+# Build artifacts (if any)
+build/
+dist/
+
+# Example files (keeping structure but not content)
+# You can uncomment these if you don't want to track example files
+# Characters/Database/CharacterSets/example.characterset
+# Effects/Database/EffectSets/example.effectset
+# Harvestables/Database/HarvestableSets/example.harvestableset
+# Kinematics/Database/KinematicSets/example.kinematicset
+# Objects/Database/ShapeSets/example.shapeset
+# ScriptableObjects/ScriptableObjectSets/example.sobset
+# Terrain/Tiles/example.tile
+# Terrain/Tiles/example.tile.export
+# Terrain/Worlds/example.png
+# Terrain/Worlds/example.world
+# Tools/Database/ToolSets/example.toolset
