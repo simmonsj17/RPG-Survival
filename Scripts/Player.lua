@@ -14,7 +14,7 @@ function Player.server_onCreate( self )
     
     self:rpg_initializeData()
     
-    print("RPG Player initialized for:", self.player.name)
+    print("[RPG] Player initialized for:", self.player.name)
 end
 
 function Player.client_onCreate( self )
@@ -44,14 +44,14 @@ end
 function Player.client_onUpdate( self, dt )
     SurvivalPlayer.client_onUpdate( self, dt )
     
-    -- Render EXP bar
+    -- Update EXP display using alert text periodically
     if self.cl.rpgData then
-        self:cl_renderExpBar()
+        self:cl_updateExpDisplay(dt)
     end
 end
 
 function Player:rpg_initializeData()
-    print("RPG: Initializing player data")
+    print("[RPG] Initializing player data")
     if not self.sv.saved.rpgData then
         self.sv.saved.rpgData = {
             level = 1,
@@ -78,12 +78,12 @@ function Player:rpg_initializeData()
 end
 
 function Player:rpg_getExperienceForLevel(level)
-    print("RPG: Calculating EXP for level " .. level)
+    print("[RPG] Calculating EXP for level " .. level)
     return math.floor(100 * math.pow(1.5, level - 1))
 end
 
 function Player:rpg_addExperience(amount)
-    print("RPG: Adding " .. amount .. " experience")
+    print("[RPG] Adding " .. amount .. " experience")
     if not sm.isServerMode() then return end
     if self.sv.saved.rpgData.level >= Player.RPG_LEVEL_CAP then return end
     
@@ -111,7 +111,7 @@ function Player:rpg_addExperience(amount)
 end
 
 function Player:rpg_allocateStatPoint(statName)
-    print("RPG: Allocating stat point to " .. statName)
+    print("[RPG] Allocating stat point to " .. statName)
     if not sm.isServerMode() then return end
     
     local rpgData = self.sv.saved.rpgData
@@ -129,7 +129,7 @@ function Player:rpg_allocateStatPoint(statName)
 end
 
 function Player:rpg_checkPassiveUnlocks(statName)
-    print("RPG: Checking passive unlocks for " .. statName)
+    print("[RPG] Checking passive unlocks for " .. statName)
     local rpgData = self.sv.saved.rpgData
     local statValue = rpgData.stats[statName]
     
@@ -143,7 +143,7 @@ function Player:rpg_checkPassiveUnlocks(statName)
 end
 
 function Player:rpg_applyStatEffects()
-    print("RPG: Applying stat effects")
+    print("[RPG] Applying stat effects")
     if not sm.isServerMode() then return end
     
     local rpgData = self.sv.saved.rpgData
@@ -163,18 +163,39 @@ end
 
 function Player:rpg_getEnemyExpValue(enemyType)
     local expValues = {
-        ["Totebot"] = 25,
+        -- Basic enemies
         ["Haybot"] = 15,
+        ["Totebot"] = 25,
         ["Tapebot"] = 30,
         ["Farmbot"] = 50,
+        
+        -- Flying enemies  
         ["Glowbug"] = 10,
-        ["Spudgun"] = 20
+        ["Red Glowbug"] = 12,
+        
+        -- Passive enemies (lowest EXP)
+        ["Woc"] = 5,
+        
+        -- Aggressive enemies
+        ["Red Tapebot"] = 40,
+        
+        -- Boss enemies
+        ["Wok"] = 200,
+        ["Red Farmbot"] = 75,
+        
+        -- Miscellaneous
+        ["Spudgun"] = 20,
+        ["Scrap Walker"] = 45,
+        
+        -- Generic fallback
+        ["Robot"] = 20,
+        ["Enemy"] = 15
     }
     return expValues[enemyType] or 15
 end
 
 function Player:rpg_onEnemyKilled(enemyType)
-    print("RPG: Enemy killed - " .. enemyType)
+    print("[RPG] Enemy killed - " .. enemyType)
     if not sm.isServerMode() then return end
     
     local expGained = self:rpg_getEnemyExpValue(enemyType)
@@ -187,57 +208,44 @@ function Player:rpg_onEnemyKilled(enemyType)
 end
 
 function Player:rpg_syncToClient()
-    print("RPG: Syncing data to client")
+    print("[RPG] Syncing data to client")
     if not sm.isServerMode() then return end
     
     self.network:sendToClient(self.player, "cl_rpg_syncData", self.sv.saved.rpgData)
 end
 
 function Player:cl_rpg_syncData(data)
-    print("RPG: Client received RPG data sync")
+    print("[RPG] Client received RPG data sync")
     self.cl.rpgData = data
 end
 
-function Player:cl_renderExpBar()
-    if not self.cl.rpgData then 
-        print("RPG: No client RPG data available for EXP bar")
-        return 
+function Player:cl_updateExpDisplay(dt)
+    if not self.cl.rpgData then return end
+    
+    -- Update display timer
+    self.cl.expDisplayTimer = (self.cl.expDisplayTimer or 0) + dt
+    
+    -- Show EXP status every 30 seconds or when data changes
+    if self.cl.expDisplayTimer >= 30 or self.cl.lastDisplayedExp ~= self.cl.rpgData.experience then
+        local currentExp = self.cl.rpgData.experience or 0
+        local expNeeded = self.cl.rpgData.experienceToNext or 100
+        local level = self.cl.rpgData.level or 1
+        local statPoints = self.cl.rpgData.availableStatPoints or 0
+        
+        -- Calculate progress percentage
+        local progress = 0
+        if expNeeded > 0 then
+            progress = math.floor((currentExp / expNeeded) * 100)
+        end
+        
+        -- Show status message
+        local statusMsg = string.format("Level %d | %d/%d EXP (%d%%) | %d Stat Points", 
+            level, currentExp, expNeeded, progress, statPoints)
+        sm.gui.chatMessage(statusMsg)
+        
+        self.cl.expDisplayTimer = 0
+        self.cl.lastDisplayedExp = currentExp
     end
-    
-    -- Debug: Print that we're trying to render
-    -- print("RPG: Rendering EXP bar - Level:", self.cl.rpgData.level, "EXP:", self.cl.rpgData.experience)
-    
-    -- EXP Bar positioning (fixed position at top center)
-    local barWidth = 300
-    local barHeight = 20
-    local barX = 400  -- Fixed position assuming ~1200 screen width
-    local barY = 50
-    
-    -- Calculate EXP progress
-    local expProgress = 0
-    if self.cl.rpgData.experienceToNext and self.cl.rpgData.experienceToNext > 0 then
-        local totalExpForLevel = self.cl.rpgData.experience + self.cl.rpgData.experienceToNext
-        expProgress = self.cl.rpgData.experience / totalExpForLevel
-    end
-    
-    -- Draw background bar (dark gray)
-    sm.gui.drawRectangle(barX, barY, barWidth, barHeight, sm.color.new(0.2, 0.2, 0.2, 0.8))
-    
-    -- Draw EXP progress bar (green)
-    local progressWidth = barWidth * expProgress
-    sm.gui.drawRectangle(barX, barY, progressWidth, barHeight, sm.color.new(0.0, 1.0, 0.0, 0.8))
-    
-    -- Draw border
-    sm.gui.drawRectangle(barX - 2, barY - 2, barWidth + 4, barHeight + 4, sm.color.new(1.0, 1.0, 1.0, 0.6))
-    sm.gui.drawRectangle(barX, barY, barWidth, barHeight, sm.color.new(0.0, 0.0, 0.0, 0.0))
-    
-    -- Draw text (Level and EXP)
-    local levelText = "Level " .. (self.cl.rpgData.level or 1)
-    local totalExpForLevel = (self.cl.rpgData.experience or 0) + (self.cl.rpgData.experienceToNext or 100)
-    local expText = (self.cl.rpgData.experience or 0) .. " / " .. totalExpForLevel .. " EXP"
-    
-    sm.gui.drawText(levelText, barX - 100, barY + 2, sm.color.new(1.0, 1.0, 1.0, 1.0))
-    sm.gui.drawText(expText, barX + barWidth + 10, barY + 2, sm.color.new(1.0, 1.0, 1.0, 1.0))
 end
 
 function Player:cl_rpg_levelUp(level)
@@ -252,7 +260,7 @@ function Player:cl_rpg_expGained(data)
     sm.gui.displayAlertText("#00ff00+" .. data.exp .. " EXP", 4)
 end
 
-function Player:sv_rpg_allocateStat(statName)
+function Player.sv_rpg_allocateStat(self, statName)
     self:rpg_allocateStatPoint(statName)
 end
 
@@ -279,7 +287,7 @@ function Player:rpg_updateEffects(dt)
         self.sv.rpgEffectTimer = 0
         
         if rpgData.passives.vitality[1] or rpgData.passives.vitality[3] then
-            print("RPG: Applying health regeneration")
+            print("[RPG] Applying health regeneration")
             local regenRate = 0
             if rpgData.passives.vitality[1] then regenRate = regenRate + 0.05 end
             if rpgData.passives.vitality[3] then regenRate = regenRate + 0.10 end
@@ -295,31 +303,14 @@ function Player:rpg_updateEffects(dt)
 end
 
 function Player.server_onMelee(self, hitPos, attacker, damage, power, direction, normal)
-    print("RPG: Player taking melee damage from attacker")
+    print("[RPG] Player taking melee damage from attacker")
     local result = SurvivalPlayer.server_onMelee(self, hitPos, attacker, damage, power, direction, normal)
     return result
 end
 
-function Player:rpg_onCharacterDestroyed(character, params)
-    if not sm.isServerMode() then return end
-    if not params or not params.characterType then return end
-    
-    local nearbyPlayers = sm.player.getAllPlayers()
-    for _, player in ipairs(nearbyPlayers) do
-        local playerPos = player.character and player.character.worldPosition
-        local characterPos = character.worldPosition
-        
-        if playerPos and sm.vec3.length(playerPos - characterPos) <= 50 then
-            local playerScript = player:getPlayer()
-            if playerScript and playerScript.rpg_onEnemyKilled then
-                playerScript:rpg_onEnemyKilled(params.characterType)
-            end
-        end
-    end
-end
 
 function Player:rpg_getStatMultipliers()
-    print("RPG: Getting stat multipliers")
+    print("[RPG] Getting stat multipliers")
     local rpgData = self.sv.saved.rpgData
     if not rpgData then 
         return {
@@ -371,7 +362,7 @@ function Player:rpg_getStatMultipliers()
 end
 
 function Player.sv_rpg_awardKillExp( self, enemyType )
-    print("RPG: Player received kill EXP award for", enemyType)
+    print("[RPG] Player received kill EXP award for", enemyType)
     self:rpg_onEnemyKilled(enemyType)
 end
 

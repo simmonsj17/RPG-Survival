@@ -2,6 +2,34 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Always check the referenced vanilla Lua files in (C:\Users\Josh\AppData\Roaming\Axolot Games\Scrap Mechanic\User\User_76561198307941163\Mods\RPG Survival\Reference Vanilla survival files) before coding.
+ If overriding, you must:
+
+Use the exact same class and method name as vanilla (e.g., Haybot:server_onDestroy, Player:server_onCreate).
+
+Match the full signature (same params/order) and return values.
+
+Place overrides after dofile("$SURVIVAL_DATA/...") so they take effect.
+
+Call base behavior when needed via self.super.method(self, ...), or intentionally omit it to fully replace.
+
+If monkey-patching, save the original and wrap it:
+local _fn = Class.method
+function Class:method(...)
+  _fn(self, ...) -- optional
+  -- new logic
+end
+
+If creating new functionality, use new, unique names (e.g., rpg_showStats()); the engine won’t call new names automatically—wire them in from an existing callback or event.
+
+Respect server_/client_ split (game logic on server, UI on client).
+
+Don’t mix strategies for the same class (either extend/patch or full copy/override).
+
+Keep class names consistent (e.g., Haybot, Totebot) when overriding unit methods.
+
+Add clear print banners (e.g., [RPG]) to verify the override is running.
+
 ## Project Overview
 
 This is a **Scrap Mechanic RPG Survival mod** that adds RPG mechanics to the base survival game. The mod implements:
