@@ -2,7 +2,7 @@ dofile "$SURVIVAL_DATA/Scripts/game/SurvivalPlayer.lua"
 
 Player = class( SurvivalPlayer )
 
-Player.RPG_LEVEL_CAP = 20
+Player.RPG_LEVEL_CAP = 30
 Player.RPG_STAT_POINTS_PER_LEVEL = 5
 Player.RPG_PASSIVE_THRESHOLDS = {10, 20, 35}
 
@@ -17,36 +17,128 @@ function Player.server_onCreate( self )
     print("[RPG] Player initialized for:", self.player.name)
 end
 
-function Player.client_onCreate( self )
-    SurvivalPlayer.client_onCreate( self )
-    
+function Player.client_onCreate(self)
+    SurvivalPlayer.client_onCreate(self)
+
     self.cl = self.cl or {}
-    self.cl.rpgData = {
-        level = 1,
-        experience = 0,
-        experienceToNext = 100,
-        availableStatPoints = 0,
-        stats = {
-            strength = 0,
-            vitality = 0,
-            dexterity = 0,
-            mechanic = 0
-        },
+    self.cl.rpgData = self.cl.rpgData or {
+        level = 1, experience = 0, experienceToNext = 100, availableStatPoints = 0,
+        stats = { strength = 0, vitality = 0, dexterity = 0, mechanic = 0 },
         passives = {
-            strength = {false, false, false},
-            vitality = {false, false, false},
-            dexterity = {false, false, false},
-            mechanic = {false, false, false}
+            strength = {false,false,false}, vitality = {false,false,false},
+            dexterity = {false,false,false}, mechanic = {false,false,false}
         }
     }
+
+    if self.player == sm.localPlayer.getPlayer() then
+        print("[RPG] Local player detected, will create EXP bar on first update")
+    end
 end
+
+
+function Player.client_onDestroy(self)
+    if self.cl and self.cl.expBarGui then
+        self.cl.expBarGui:close()
+        self.cl.expBarGui = nil
+    end
+end
+
+function Player.client_onRefresh(self)
+    SurvivalPlayer.client_onRefresh(self)
+    if self.player == sm.localPlayer.getPlayer() then
+        if not (self.cl and self.cl.expBarGui) then
+            -- cl may be nil right after refresh; ensure it exists
+            self.cl = self.cl or {}
+            self.cl.guiCreationAttempted = false -- Allow recreation after refresh
+        else
+            self:cl_updateExpBarGui()
+        end
+    end
+end
+
+
+
+
+
+function Player:cl_createExpBarGui()
+    -- Some SM builds are picky about HUD flags; wrap in pcall to avoid BugSplat
+    local ok, gui = pcall(function()
+        return sm.gui.createGuiFromLayout(
+            "$CONTENT_DATA/Gui/Layouts/ExpBar.layout",
+            false,
+            { isHud = true, isInteractive = false, needsCursor = false, hidesHotbar = false }
+        )
+    end)
+
+    if ok and gui then
+        self.cl.expBarGui = gui
+        self.cl.expBarGui:open()
+        self.cl._xp_last = { cur = -1, max = -1, lvl = -1, sp = -1 }
+        self:cl_updateExpBarGui()
+        print("[RPG] EXP bar GUI created and opened")
+    else
+        self.cl.expBarGui = nil
+        print("[RPG] ERROR: Failed to create EXP bar GUI: " .. tostring(gui))
+    end
+end
+
+
+function Player:cl_updateExpBarGui()
+    if not (self.cl and self.cl.expBarGui and self.cl.rpgData) then return end
+
+    local d   = self.cl.rpgData
+    local cur = d.experience or 0
+    local max = (d.experienceToNext and d.experienceToNext > 0) and d.experienceToNext or 100
+    local lvl = d.level or 1
+    local sp  = d.availableStatPoints or 0
+
+    local last = self.cl._xp_last or {}
+    if last.cur == cur and last.max == max and last.lvl == lvl and last.sp == sp then return end
+    self.cl._xp_last = { cur = cur, max = max, lvl = lvl, sp = sp }
+
+    -- Texts
+    self.cl.expBarGui:setText("LevelText", "Level " .. lvl)
+    self.cl.expBarGui:setText("StatPointsText", "Stat Points: " .. sp)
+    self.cl.expBarGui:setText("ExpText",
+        (d.experienceToNext == 0) and "MAX LEVEL" or (tostring(cur) .. " / " .. tostring(max) .. " EXP"))
+
+    -- Update EXP bar image when EXP actually changes
+    local percentage = (max > 0) and (cur / max) or 0
+    local imagePercentage = math.floor(percentage * 10) * 10
+    imagePercentage = math.min(imagePercentage, 100)
+    
+    local imagePath = "$CONTENT_DATA/Gui/Images/exp_bar_" .. imagePercentage .. ".png"
+    
+    if self.cl.expBarGui.setImage then
+        self.cl.expBarGui:setImage("ExpBarImage", imagePath)
+        print("[RPG] EXP changed - updated bar image to " .. imagePath .. " (" .. imagePercentage .. "%)")
+    end
+end
+
+
+function Player.client_onClientDataUpdate(self, data)
+    SurvivalPlayer.client_onClientDataUpdate(self, data)
+    
+    -- Update EXP bar when client data updates (like vanilla HUD)
+    if sm.localPlayer.getPlayer() == self.player then
+        if self.cl.expBarGui and self.cl.rpgData then
+            self:cl_updateExpBarGui()
+        end
+    end
+end
+
+function Player.client_onRender( self, dt )
+    SurvivalPlayer.client_onRender( self, dt )
+end
+
 
 function Player.client_onUpdate( self, dt )
     SurvivalPlayer.client_onUpdate( self, dt )
     
-    -- Update EXP display using alert text periodically
-    if self.cl.rpgData then
-        self:cl_updateExpDisplay(dt)
+    -- Create EXP bar GUI on first update for local player
+    if self.player == sm.localPlayer.getPlayer() and not self.cl.expBarGui and not self.cl.guiCreationAttempted then
+        self.cl.guiCreationAttempted = true
+        self:cl_createExpBarGui()
     end
 end
 
@@ -79,7 +171,24 @@ end
 
 function Player:rpg_getExperienceForLevel(level)
     print("[RPG] Calculating EXP for level " .. level)
-    return math.floor(100 * math.pow(1.5, level - 1))
+    -- Fast progression 1-20, then much slower 20-30
+    if level <= 2 then
+        return 60  -- Level 1->2: 60 EXP (3-4 haybots)
+    elseif level <= 5 then
+        return 60 + (level - 2) * 20  -- 80, 100, 120
+    elseif level <= 10 then
+        return 120 + (level - 5) * 25  -- 145, 170, 195, 220, 245
+    elseif level <= 15 then
+        return 245 + (level - 10) * 35  -- 280, 315, 350, 385, 420
+    elseif level <= 20 then
+        return 420 + (level - 15) * 45  -- 465, 510, 555, 600, 645
+    elseif level <= 25 then
+        -- Levels 20-25: Much slower progression
+        return 645 + (level - 20) * 150  -- 795, 945, 1095, 1245, 1395
+    else
+        -- Levels 25-30: Even slower
+        return 1395 + (level - 25) * 200  -- 1595, 1795, 1995, 2195, 2395
+    end
 end
 
 function Player:rpg_addExperience(amount)
@@ -163,35 +272,33 @@ end
 
 function Player:rpg_getEnemyExpValue(enemyType)
     local expValues = {
-        -- Basic enemies
-        ["Haybot"] = 15,
-        ["Totebot"] = 25,
-        ["Tapebot"] = 30,
-        ["Farmbot"] = 50,
+        -- Basic enemies (ordered by difficulty: woc < totebot < haybot < tapebot < farmbot)
+        ["Woc"] = 8,          -- Lowest (passive)
+        ["Totebot"] = 12,     -- Second lowest
+        ["Haybot"] = 24,      -- Middle (2-3 haybots for level 1->2)
+        ["Tapebot"] = 60,     -- Second highest
+        ["Farmbot"] = 75,     -- Highest basic enemy
         
         -- Flying enemies  
         ["Glowbug"] = 10,
-        ["Red Glowbug"] = 12,
+        ["Red Glowbug"] = 15,
         
-        -- Passive enemies (lowest EXP)
-        ["Woc"] = 5,
-        
-        -- Aggressive enemies
-        ["Red Tapebot"] = 40,
+        -- Aggressive variants
+        ["Red Tapebot"] = 45,
+        ["Red Farmbot"] = 65,
         
         -- Boss enemies
-        ["Wok"] = 200,
-        ["Red Farmbot"] = 75,
+        ["Wok"] = 180,
         
         -- Miscellaneous
         ["Spudgun"] = 20,
-        ["Scrap Walker"] = 45,
+        ["Scrap Walker"] = 30,
         
         -- Generic fallback
-        ["Robot"] = 20,
-        ["Enemy"] = 15
+        ["Robot"] = 15,
+        ["Enemy"] = 12
     }
-    return expValues[enemyType] or 15
+    return expValues[enemyType] or 12
 end
 
 function Player:rpg_onEnemyKilled(enemyType)
@@ -217,36 +324,13 @@ end
 function Player:cl_rpg_syncData(data)
     print("[RPG] Client received RPG data sync")
     self.cl.rpgData = data
-end
-
-function Player:cl_updateExpDisplay(dt)
-    if not self.cl.rpgData then return end
     
-    -- Update display timer
-    self.cl.expDisplayTimer = (self.cl.expDisplayTimer or 0) + dt
-    
-    -- Show EXP status every 30 seconds or when data changes
-    if self.cl.expDisplayTimer >= 30 or self.cl.lastDisplayedExp ~= self.cl.rpgData.experience then
-        local currentExp = self.cl.rpgData.experience or 0
-        local expNeeded = self.cl.rpgData.experienceToNext or 100
-        local level = self.cl.rpgData.level or 1
-        local statPoints = self.cl.rpgData.availableStatPoints or 0
-        
-        -- Calculate progress percentage
-        local progress = 0
-        if expNeeded > 0 then
-            progress = math.floor((currentExp / expNeeded) * 100)
-        end
-        
-        -- Show status message
-        local statusMsg = string.format("Level %d | %d/%d EXP (%d%%) | %d Stat Points", 
-            level, currentExp, expNeeded, progress, statPoints)
-        sm.gui.chatMessage(statusMsg)
-        
-        self.cl.expDisplayTimer = 0
-        self.cl.lastDisplayedExp = currentExp
+    -- Update the EXP bar GUI with new data
+    if self.cl.expBarGui then
+        self:cl_updateExpBarGui()
     end
 end
+
 
 function Player:cl_rpg_levelUp(level)
     sm.gui.displayAlertText("Level Up! You are now level " .. level, 5)
