@@ -12,7 +12,7 @@
 	"d0c5731d-741e-4f83-8076-378ee30b7152": {
 		"title": "Scrapfang Pike",
 		"upperCaseTitle": "SCRAPFANG PIKE",
-		"description": "A scrap-metal spear on a wooden shaft. Left click to stab. Hold right click to brace and charge, release to lunge: the longer the charge, the harder the hit. It glints when fully charged."
+		"description": "A scrap-metal spear on a wooden shaft. Left click to stab. Hold right click to brace and charge, release to lunge: the longer the charge, the harder the hit. It glints when fully charged. 12% base critical hit chance, plus more from the Luck stat (a crit deals double damage)."
 	},
 	"d29f556a-97ab-41ad-a0d2-e114e8aedbe5": {
 		"title": "Scrapfang Pike",

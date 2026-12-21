@@ -1,6 +1,7 @@
 -- RpgCrafting.lua
--- Craftbot recipes for the mod's own items (Big Fuel Tank, Shock Net Launcher, Thunder
--- Cleaver), in CraftingRecipes/rpg_craftbot.json.
+-- Craftbot recipes for every item the mod adds (Big Fuel Tank, Shock Net Launcher,
+-- Thunder Cleaver, Scrapfang Pike), in CraftingRecipes/rpg_craftbot.json. (The
+-- obj_rpg_tool_* parts are only the models of dropped tools, not items.)
 --
 --   * The set is added to vanilla's g_craftingRecipeSets whenever the game (re)loads its
 --     recipes (RpgGame.loadCraftingRecipes, server and joining clients). Its name does not
@@ -17,13 +18,18 @@
 RpgCrafting = RpgCrafting or {}
 
 local TAG = "[RPG]"
-RpgCrafting.VERSION = 1
+RpgCrafting.VERSION = 2 -- 2: hooks every crafter class (Craftbot has its own copies of Crafter's methods)
 RpgCrafting.SET = "rpg_craftbot"
 RpgCrafting.PATH = "$CONTENT_DATA/CraftingRecipes/rpg_craftbot.json"
+-- The craftbot's recipe grid reads the set's file itself (addGridItemsFromFile), and GUI
+-- code doesn't resolve $CONTENT_DATA (same as jsonGui images), so the set's path names
+-- the mod by its localId.
+RpgCrafting.GUI_PATH = "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/CraftingRecipes/rpg_craftbot.json"
 RpgCrafting.ITEMS = {
 	"dd441fa0-65c8-4e1c-a06b-fff74bc61d03", -- Big Fuel Tank
 	"bb43c76b-4273-4da7-acfa-aee0a7ccb14b", -- Shock Net Launcher
 	"40436bdb-695f-4c7a-b53a-912ba4ba1aae", -- Thunder Cleaver
+	"d0c5731d-741e-4f83-8076-378ee30b7152", -- Scrapfang Pike
 }
 
 local function exists( uid )
@@ -53,7 +59,8 @@ function RpgCrafting.addRecipeSet()
 			byIndex[#byIndex + 1] = recipe
 		end
 	end
-	g_craftingRecipeSets[RpgCrafting.SET] = { path = RpgCrafting.PATH, recipes = recipes, recipesByIndex = byIndex }
+	g_craftingRecipeSets[RpgCrafting.SET] = { path = RpgCrafting.GUI_PATH, recipes = recipes, recipesByIndex = byIndex }
+	print( TAG, "craftbot recipes loaded:", #byIndex )
 	return true
 end
 
@@ -75,6 +82,7 @@ function RpgCrafting.addToCrafter( crafterSelf )
 		return false
 	end
 	sets[#sets + 1] = { name = RpgCrafting.SET }
+	print( TAG, "craftbot recipes added to the craftbot list" )
 	return true
 end
 
@@ -85,6 +93,9 @@ local function beforeUse( original )
 	end
 end
 RpgCrafting.CRAFTER_METHODS = { "cl_updateRecipeGrid", "getRecipeByUuid", "getRecipeByIndex" }
+-- class( Crafter ) copies Crafter's methods, so the real craftbot (Craftbot, from
+-- Crafter.lua) needs its own hooks; addToCrafter only adds the set to craftbot lists.
+RpgCrafting.CRAFTER_CLASSES = { "Crafter", "Craftbot", "PortableCraftbot" }
 
 local function wrap( cls, method, make )
 	if type( cls ) ~= "table" or type( cls[method] ) ~= "function" then
@@ -109,29 +120,67 @@ local function wrap( cls, method, make )
 	return true
 end
 
--- Server: unlock our recipes (silently) once the recipe manager is up.
+-- Server: the start recipes (RpgConfig.START_RECIPES) are unlocked silently once the
+-- recipe manager is up. The level blueprints (RpgConfig.LEVEL_REWARDS) are unlocked by
+-- RpgPlayer when a player reaches the level. Worlds from before 2026-12-21 had every
+-- recipe unlocked at start: those blueprints are locked again once (players already past
+-- the level unlock them again within a second).
+RpgCrafting.MIGRATION_KEY = "rpgBlueprintsV1"
 function RpgCrafting.unlock()
 	if RpgCrafting.unlocked or type( RecipeManager ) ~= "table" or g_recipeManager == nil then
 		return false
 	end
-	for _, id in ipairs( RpgCrafting.ITEMS ) do
+	local ok, err = pcall( function()
+		local sv = g_recipeManager.sv
+		if type( sv ) == "table" and type( sv.saved ) == "table" and type( sv.saved.unlockedRecipes ) == "table"
+			and not sv.saved[RpgCrafting.MIGRATION_KEY] then
+			for _, reward in ipairs( RpgConfig.LEVEL_REWARDS ) do
+				sv.saved.unlockedRecipes[reward.uuid] = nil
+			end
+			sv.saved[RpgCrafting.MIGRATION_KEY] = true
+			sv.dirty = true
+			print( TAG, "blueprints: level-locked recipes locked again (one-time)" )
+		end
+	end )
+	if not ok then
+		print( TAG, "blueprints: migration failed:", err )
+	end
+	for _, id in ipairs( RpgConfig.START_RECIPES ) do
 		if not RecipeManager.Sv_IsUnlocked( id ) then
 			RecipeManager.Sv_UnlockRecipe( id, true )
 		end
 	end
 	RpgCrafting.unlocked = true
-	print( TAG, "craftbot recipes unlocked:", #RpgCrafting.ITEMS )
+	print( TAG, "craftbot start recipes unlocked:", #RpgConfig.START_RECIPES )
+	return true
+end
+
+-- Server: unlocks one blueprint (silently: the player gets our banner). True if newly.
+function RpgCrafting.unlockBlueprint( id )
+	if type( RecipeManager ) ~= "table" or g_recipeManager == nil or type( id ) ~= "string" then
+		return false
+	end
+	if RecipeManager.Sv_IsUnlocked( id ) then
+		return false
+	end
+	RecipeManager.Sv_UnlockRecipe( id, true )
+	print( TAG, "blueprint unlocked:", id )
 	return true
 end
 
 -- Both sides: keep the set loaded and the craftbot hooks in place.
 function RpgCrafting.ensure()
 	RpgCrafting.addRecipeSet()
-	local any = false
-	for _, method in ipairs( RpgCrafting.CRAFTER_METHODS ) do
-		any = wrap( Crafter, method, beforeUse ) or any
+	local hooked = nil
+	for _, className in ipairs( RpgCrafting.CRAFTER_CLASSES ) do
+		for _, method in ipairs( RpgCrafting.CRAFTER_METHODS ) do
+			if wrap( _G[className], method, beforeUse ) then
+				hooked = hooked or {}
+				hooked[#hooked + 1] = className .. "." .. method
+			end
+		end
 	end
-	if any then
-		print( TAG, "craftbot recipe hooks installed" )
+	if hooked then
+		print( TAG, "craftbot recipe hooks:", table.concat( hooked, ", " ) )
 	end
 end

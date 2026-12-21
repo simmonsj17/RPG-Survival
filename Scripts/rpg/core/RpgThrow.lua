@@ -154,9 +154,3 @@ function RpgThrow.useCharge( profile, batteryLoaded )
 	return false
 end
 
--- Is this profile owed its hammer? (RpgProgression.dueReward hands out all level rewards.)
-function RpgThrow.shouldGrant( profile )
-	return type( profile ) == "table" and type( profile.quests ) == "table"
-		and RpgProfile.level( profile ) >= cfg().unlockLevel
-		and not profile.quests[cfg().rewardKey]
-end

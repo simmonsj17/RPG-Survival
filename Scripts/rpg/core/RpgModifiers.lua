@@ -65,6 +65,7 @@ function RpgModifiers.compute( profile )
 		physicalTakenMult      = 1 - eff( s.resistance ) * cfgStats.resistance.physicalResistPerPoint,
 		environmentalTakenMult = 1 - eff( s.resistance ) * cfgStats.resistance.environmentalResistPerPoint,
 		bonusLootChance        = eff( s.luck ) * cfgStats.luck.bonusLootPerPoint,
+		pikeCritChance         = eff( s.luck ) * cfgStats.luck.pikeCritPerPoint,
 		moveSpeedMult          = moveMult,
 		swingSpeedMult         = swingMult,
 

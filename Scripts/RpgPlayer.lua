@@ -274,9 +274,10 @@ function RpgPlayer.server_onCreate( self )
 	svPush( self )
 end
 
--- Level rewards (RpgConfig.LEVEL_REWARDS: the Shock Net Launcher at 5, the Thunder Cleaver
--- at 10), once per profile. Checked every second so a full inventory just delays it; one
--- reward a second, so two at once arrive one after the other.
+-- Level rewards (RpgConfig.LEVEL_REWARDS): craftbot blueprints for the Shock Net Launcher
+-- (5), Thunder Cleaver (8) and Scrapfang Pike (10). Checked every second: every reached
+-- blueprint is unlocked for the world (RpgCrafting), and the player hears about one
+-- new blueprint a second, so two at once arrive one after the other.
 local GRANT_INTERVAL_TICKS = 40
 local function svGrantRewards( self )
 	local state = self.sv.rpg
@@ -284,29 +285,18 @@ local function svGrantRewards( self )
 		return
 	end
 	local profile = self.sv.saved.rpg
+	for _, reached in ipairs( RpgProgression.reachedRewards( profile ) ) do
+		RpgCrafting.unlockBlueprint( reached.uuid )
+	end
 	local reward = RpgProgression.dueReward( profile )
 	if not reward then
 		return
 	end
-	local inventory = self.player:getInventory()
-	if not inventory then
-		return
-	end
-	sm.container.beginTransaction()
-	sm.container.collect( inventory, sm.uuid.new( reward.uuid ), 1, true )
-	if sm.container.endTransaction() then
-		RpgProfile.markQuestRewarded( profile, reward.key )
-		svChanged( self, true )
-		svLog( self, "reward: " .. reward.name )
-		svNotice( self, "Reward: " .. reward.name .. "! " .. reward.hint )
-		self.network:sendToClient( self.player, "cl_rpgReward", { level = reward.level, name = reward.name } )
-	else
-		state.rewardFullNoted = state.rewardFullNoted or {}
-		if not state.rewardFullNoted[reward.key] then
-			state.rewardFullNoted[reward.key] = true
-			svNotice( self, "Make room in your inventory for the " .. reward.name )
-		end
-	end
+	RpgProfile.markQuestRewarded( profile, reward.key )
+	svChanged( self, true )
+	svLog( self, "blueprint: " .. reward.name )
+	svNotice( self, "Blueprint unlocked: " .. reward.name .. ". Craft it at a Craftbot." )
+	self.network:sendToClient( self.player, "cl_rpgReward", { level = reward.level, name = reward.name } )
 end
 
 -- Thunder Cleaver strike that landed (sent by the tool's server script after it checked
@@ -1211,10 +1201,11 @@ function RpgPlayer.cl_rpgLevelUp( self, data )
 	self.cl.rpgAlertFreeTick = sm.game.getCurrentTick() + ALERT_SECONDS * 40
 end
 
--- "Level 5 reached - Reward (Shock Net Launcher)" in yellow, after any level-up alert.
+-- "Level 5 reached - Blueprint unlocked (Shock Net Launcher)" in yellow, after any
+-- level-up alert.
 RpgPlayer.REWARD_COLOUR = "#ffd200"
 function RpgPlayer.rewardBannerText( level, name )
-	return string.format( "%sLevel %d reached - Reward (%s)", RpgPlayer.REWARD_COLOUR, level, name )
+	return string.format( "%sLevel %d reached - Blueprint unlocked (%s)", RpgPlayer.REWARD_COLOUR, level, name )
 end
 
 function RpgPlayer.cl_rpgReward( self, data )

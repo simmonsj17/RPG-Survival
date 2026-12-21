@@ -2,8 +2,9 @@
 -- The Mechanic tree's workshop skills, which live in vanilla scripts.
 --
 --   Thrifty Crafting : a player's craft (Crafter.sv_craft) is charged from a copy of the
---                      recipe with fewer of each ingredient (rounded, never below 1). The
---                      craftbot's list still shows vanilla's numbers.
+--                      recipe with fewer of each ingredient, rounded at random so the
+--                      average saving is exact even for 1 or 2 of an item. The craftbot's
+--                      list still shows vanilla's numbers.
 --   Quick Hands      : refining by hand (HarvestCore) is timed on the refining player's
 --                      own client, so its clock runs faster there (client half).
 --   Careful Cuts     : when HarvestCore.sv_refine pays out, the player gets extra output.
@@ -129,14 +130,17 @@ end
 
 -- Thrifty Crafting ----------------------------------------------------------------------
 
--- What a craft costs with discount (0..1): each ingredient rounded to the nearest whole
--- number, never below 1. 10 at 30% -> 7.
+-- What one ingredient costs with discount (0..1): quantity x (1 - discount), the fraction
+-- paid as one more item with that chance (RpgWorkshopHooks.roll). Rounding to the nearest
+-- (until 2026-12-21, never below 1) meant 1 of an item never got cheaper and 2 only at
+-- 25%+; now 1 at 30% is free 3 crafts in 10, and 2 averages 1.4. 10 at 30% -> 7.
+-- (An ingredient that comes to 0 is skipped by vanilla's sv_craft.)
 function RpgWorkshopHooks.discountedCost( quantity, discount )
 	quantity = tonumber( quantity ) or 0
-	if quantity <= 1 or type( discount ) ~= "number" or discount <= 0 then
+	if quantity <= 0 or type( discount ) ~= "number" or discount <= 0 then
 		return quantity
 	end
-	return math.max( 1, math.floor( quantity * ( 1 - math.min( discount, 0.9 ) ) + 0.5 ) )
+	return RpgWorkshopHooks.roll( quantity * ( 1 - math.min( discount, 0.9 ) ) )
 end
 
 -- A copy of recipe with cheaper ingredients, or nil if nothing changes.

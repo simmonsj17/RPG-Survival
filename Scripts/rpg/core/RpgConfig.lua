@@ -47,7 +47,7 @@ RpgConfig.STATS = {
 	marksmanship = { name = "Marksmanship", rangedDamagePerPoint = 0.04 },
 	resistance   = { name = "Resistance",   physicalResistPerPoint = 0.012, environmentalResistPerPoint = 0.02 },
 	-- chance that a robot you kill or a loot crate you break drops a second loot roll
-	luck         = { name = "Luck",         bonusLootPerPoint = 0.02 },
+	luck         = { name = "Luck",         bonusLootPerPoint = 0.02, pikeCritPerPoint = 0.01 }, -- pike crits: 2026-12-21
 }
 -- Agility x Adrenaline move speed never goes past this (vanilla collision damage starts at
 -- about 18 m/s; the design keeps the total near 1.56x). At the 2026-12-21 values the two
@@ -87,8 +87,6 @@ RpgConfig.THROW_HAMMER = {
 	cooldown = 0.5,       -- seconds after the catch before the next throw
 	maxFlightSeconds = 6, -- safety: a flight older than this ends at once
 	hitSlack = 6,         -- metres of lag allowed when the server checks the hit point
-	unlockLevel = 10,     -- every player gets one when they reach this level (5 until 2026-12-21)
-	rewardKey = "rpgReward:throwHammer",
 	uuid = "40436bdb-695f-4c7a-b53a-912ba4ba1aae",
 }
 
@@ -130,19 +128,19 @@ RpgConfig.NET_LAUNCHER = {
 	flightOpenSeconds = 0.5, -- ...then opens in this long (eased; 0.3 looked too quick)
 	uuid = "bb43c76b-4273-4da7-acfa-aee0a7ccb14b",
 	proxyUuid = "a322eb14-62c9-4830-b258-62eb179a4b55", -- obj_rpg_tool_shock_launcher (rpg_tool_parts: draws the dropped launcher; was the vanilla spudgun part)
-	unlockLevel = 5,      -- every player gets one when they reach this level
-	rewardKey = "rpgReward:netLauncher",
 }
 
--- Level rewards, in level order: each player gets the item once, the first time they
--- reach the level (saved as a quest-style flag, so a later craft or a lost item doesn't
--- bring it back). Both are tools, which vanilla keeps in the inventory on death.
+-- Level rewards: craftbot blueprints (owner, 2026-12-21; until then the item itself was
+-- given). Reaching the level unlocks the recipe for the world (vanilla's recipe unlocks
+-- are shared, so in co-op the first player there unlocks it for both); each player gets
+-- the yellow banner once, when they reach it (the key is a quest-style flag).
 RpgConfig.LEVEL_REWARDS = {
-	{ level = RpgConfig.NET_LAUNCHER.unlockLevel, key = RpgConfig.NET_LAUNCHER.rewardKey, uuid = RpgConfig.NET_LAUNCHER.uuid,
-		name = "Shock Net Launcher", hint = "Fire it at a robot to knock it down." },
-	{ level = RpgConfig.THROW_HAMMER.unlockLevel, key = RpgConfig.THROW_HAMMER.rewardKey, uuid = RpgConfig.THROW_HAMMER.uuid,
-		name = "Thunder Cleaver", hint = "Right click to throw it." },
+	{ level = 5, key = "rpgBlueprint:netLauncher", uuid = "bb43c76b-4273-4da7-acfa-aee0a7ccb14b", name = "Shock Net Launcher" },
+	{ level = 8, key = "rpgBlueprint:thunderCleaver", uuid = "40436bdb-695f-4c7a-b53a-912ba4ba1aae", name = "Thunder Cleaver" },
+	{ level = 10, key = "rpgBlueprint:scrapfangPike", uuid = "d0c5731d-741e-4f83-8076-378ee30b7152", name = "Scrapfang Pike" },
 }
+-- Craftbot recipes open from the start.
+RpgConfig.START_RECIPES = { "dd441fa0-65c8-4e1c-a06b-fff74bc61d03" } -- Big Fuel Tank
 
 -- Scrapfang Pike: a spear held out in front in both hands (the potato rifle's hold).
 -- Left click jabs. Holding right click braces and charges; releasing lunges with a
@@ -163,6 +161,8 @@ RpgConfig.PIKE = {
 	strikeDelay = 0.08,   -- seconds from the click to the hit (the spear's thrust)
 	shineSeconds = 0.6,   -- the full-charge glint is cut off after this
 	uuid = "d0c5731d-741e-4f83-8076-378ee30b7152",
+	critMult = 2,         -- a critical hit doubles the strike
+	baseCritChance = 0.12, -- every strike's crit chance; Luck adds STATS.luck.pikeCritPerPoint on top
 }
 
 -- Soft caps (Dark Souls style): the per-point values above are paid in full up to 20
@@ -195,6 +195,12 @@ RpgConfig.SKILL_TREES = {
 	mechanic = { name = "Mechanic", blurb = "Toughness, hazards and the workshop" },
 }
 
+-- Knockback only tumbles these (small robots); others just take the hit.
+RpgConfig.KNOCKBACK_CLASSES = {
+	TapebotUnit = true, HaybotUnit = true,
+	TotebotGreenUnit = true, TotebotLeafUnit = true, TotebotRedUnit = true, TotebotBlueUnit = true, TotebotYellowUnit = true,
+}
+
 RpgConfig.HURT_WINDOW_TICKS = 5 * 40   -- Adrenaline / Berserk: "after taking damage"
 RpgConfig.LOW_HP_FRACTION = 0.25       -- Executioner (robot) / Last Stand (player)
 RpgConfig.LONG_SHOT_DISTANCE = 15      -- metres
@@ -218,8 +224,9 @@ RpgConfig.SKILLS = {
 		byRank = { 0.35, 0.5, 1.0, 2.0, 3.0 }, fmt = "pct", text = "Hammer hits on trees and stones deal +%s damage" },
 	swiftStrikes = { tree = "brawler", tier = 1, col = 3, maxRank = 5, name = "Swift Strikes",
 		perRank = 0.07, fmt = "pct", text = "+%s hammer swing speed" },
+	-- 34/67/100% until 2026-12-21 (owner: far too strong at max), and it worked on every robot
 	knockback    = { tree = "brawler", tier = 2, col = 1, maxRank = 3, name = "Knockback",
-		byRank = { 0.34, 0.67, 1.0 }, fmt = "pct", text = "%s chance a hammer hit knocks the robot back" },
+		byRank = { 0.10, 0.20, 0.30 }, fmt = "pct", text = "%s chance a hammer hit knocks a small robot back (Tapebot, Haybot, Totebots)" },
 	executioner  = { tree = "brawler", tier = 3, col = 1, maxRank = 5, name = "Executioner",
 		perRank = 0.25, fmt = "pct", text = "+%s melee damage to robots under 25% HP" },
 	bloodthirst  = { tree = "brawler", tier = 3, col = 2, maxRank = 5, name = "Bloodthirst",
@@ -283,7 +290,7 @@ RpgConfig.SKILLS = {
 		perRank = 0.08, fmt = "pct", text = "Refining by hand gives %s more" },
 	-- workshop
 	thriftyCrafting = { tree = "mechanic", tier = 3, col = 2, maxRank = 5, name = "Thrifty Crafting",
-		perRank = 0.06, fmt = "pct", text = "Crafting uses %s fewer ingredients" },
+		perRank = 0.06, fmt = "pct", text = "Crafting uses %s fewer ingredients (on average)" },
 	quickRefining = { tree = "mechanic", tier = 4, col = 2, maxRank = 5, name = "Refinery Tuning",
 		perRank = 0.15, fmt = "pct", text = "Refinery bots work %s faster near you" },
 	richYield    = { tree = "mechanic", tier = 5, col = 2, maxRank = 5, name = "Refinery Yield",

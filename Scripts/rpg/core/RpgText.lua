@@ -28,7 +28,7 @@ function RpgText.statEffect( stat, points )
 	elseif stat == "marksmanship" then
 		return "+" .. pct( e * def.rangedDamagePerPoint ) .. " ranged damage"
 	elseif stat == "luck" then
-		return "+" .. pct( e * def.bonusLootPerPoint ) .. " chance of bonus loot"
+		return "+" .. pct( e * def.bonusLootPerPoint ) .. " bonus loot, +" .. pct( e * def.pikeCritPerPoint ) .. " pike crit chance"
 	elseif stat == "resistance" then
 		return "-" .. pct( e * def.physicalResistPerPoint ) .. " physical, -" .. pct( e * def.environmentalResistPerPoint ) .. " environmental damage"
 	end

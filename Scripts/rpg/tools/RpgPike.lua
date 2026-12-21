@@ -60,6 +60,30 @@ local function cfg()
 	return RpgConfig.PIKE
 end
 
+-- Critical hits: a base chance plus the owner's Luck (published in publicData.rpg.mods).
+function RpgPike.critChance( mods )
+	local luck = type( mods ) == "table" and mods.pikeCritChance
+	if type( luck ) ~= "number" or luck ~= luck or luck < 0 then
+		luck = 0
+	end
+	return cfg().baseCritChance + luck
+end
+
+-- Returns the strike's damage and whether it crit. roll: random number in [0,1).
+function RpgPike.critDamage( damage, mods, roll )
+	if type( damage ) ~= "number" or type( roll ) ~= "number" or roll >= RpgPike.critChance( mods ) then
+		return damage, false
+	end
+	return damage * cfg().critMult, true
+end
+function RpgPike.random() return math.random() end -- replaceable in tests
+
+local function ownerMods( owner )
+	local ok, data = pcall( function() return owner.publicData end )
+	local rpg = ok and type( data ) == "table" and data.rpg or nil
+	return type( rpg ) == "table" and rpg.mods or nil
+end
+
 -- Lunge damage for a charge held this many seconds (whole points).
 function RpgPike.damageFor( seconds )
 	local c = cfg()
@@ -407,5 +431,11 @@ function RpgPike.server_onFixedUpdate( self )
 		return
 	end
 	local eye = character.worldPosition + UP * 0.6
+	local crit
+	damage, crit = RpgPike.critDamage( damage, ownerMods( owner ), RpgPike.random() )
+	if crit then
+		-- the full-charge glint, out at the spear tip
+		pcall( sm.effect.playEffect, SHINE_EFFECT, eye + character.direction * ( cfg().reach * 0.8 ) )
+	end
 	sm.melee.meleeAttack( melee_sledgehammer, damage, eye, character.direction * cfg().reach, owner )
 end

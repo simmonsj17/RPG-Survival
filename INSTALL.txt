@@ -19,8 +19,7 @@ Play together
 
 In game
 - R (or /rpg in chat) opens the stats and skills screen.
-- Level 5 gives you a Shock Net Launcher, level 10 a Thunder Cleaver.
-- The Craftbot can build the Big Fuel Tank, the Shock Net Launcher and the
-  Thunder Cleaver.
+- The Craftbot builds the Big Fuel Tank from the start. Levels unlock blueprints
+  for the Shock Net Launcher (5), Thunder Cleaver (8) and Scrapfang Pike (10).
 - RPG_GUIDE.md (inside the mod folder) explains stats, skills, weapons and
   enemy levels.

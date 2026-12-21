@@ -28,14 +28,15 @@ The side panel shows your level, XP and unspent points. It also has the **Reset*
 - A level-up plays a short effect and pops up the XP you gained.
 
 ### Level rewards
-Reaching these levels gives you an item once, with a yellow banner such as "Level 5 reached - Reward (Shock Net Launcher)". It goes straight into your inventory, or waits until you have room.
+Reaching these levels unlocks a **blueprint** at the Craftbot, with a yellow banner such as "Level 5 reached - Blueprint unlocked (Shock Net Launcher)". You don't get the item itself: craft it (see Crafting).
 
-| Level | Reward |
+| Level | Blueprint |
 |---|---|
 | 5 | Shock Net Launcher |
-| 10 | Thunder Cleaver |
+| 8 | Thunder Cleaver |
+| 10 | Scrapfang Pike |
 
-Both are tools, so like the vanilla tools they stay in your inventory when you die. You can also build more at a Craftbot (see Crafting).
+Blueprints are shared by the world, like the base game's: in co-op, the first player to reach the level unlocks it for everyone, and each player still sees the banner when they get there. All three are tools, so like the vanilla tools they stay in your inventory when you die.
 
 ### XP needed (total)
 
@@ -93,7 +94,7 @@ Each stat can take up to **50 points**.
 | **Vitality** | +4 max HP (base 100) | +80 HP | +128 HP |
 | **Marksmanship** | +4% ranged damage | +80% | +128% |
 | **Resistance** | −1.2% physical and −2% environmental damage taken | −24% / −40% | −38% / −64% |
-| **Luck** | +2% chance of bonus loot | +40% | +64% |
+| **Luck** | +2% chance of bonus loot, +1% Scrapfang Pike crit chance (on top of its 12% base) | +40% loot, +20% crit | +64% loot, +32% crit |
 
 What each stat affects:
 - **Strength:** sledgehammer hits on robots. It doesn't affect guns, explosions or breaking resources.
@@ -124,7 +125,7 @@ Each skill has up to 5 ranks, and some have 1 or 3. The table shows rank 1 and m
 | Heavy Swing | L1 | 5 | +8% melee damage (multiplies with Strength) | +40% |
 | Lumberjack | L1 | 5 | Hammer hits on trees and stones deal +35% damage: stones take 3 hits instead of 4 | +300%: trees and stones in 1 hit (each rank takes a hit off one or the other: rank 2 trees in 2, rank 3 stones in 2, rank 4 trees in 1) |
 | Swift Strikes | L1 | 5 | +7% hammer swing speed | +35% |
-| Knockback | L1 | 3 | 34% chance a hammer hit knocks the robot back | 100% (ranks: 34 / 67 / 100%) |
+| Knockback | L1 | 3 | 10% chance a hammer hit knocks a small robot back | 30% (ranks: 10 / 20 / 30%) |
 | Executioner | L10 | 5 | +25% melee damage to robots under 25% HP | +125% |
 | Bloodthirst | L10 | 5 | Hammer hits on robots heal 2 HP | 10 HP |
 | Crushing Blow | L10 | 5 | 6% chance of a double-damage hammer hit | 30% |
@@ -156,7 +157,7 @@ Each skill has up to 5 ranks, and some have 1 or 3. The table shows rank 1 and m
 | Regeneration | L1 | 5 | Regain 1 HP every 3 s after 5 s without damage | every 1 s (ranks: 3 / 2.5 / 2 / 1.5 / 1 s) |
 | Careful Cuts | L1 | 5 | Refining by hand gives 8% more | 40% more |
 | Unshakable | L10 | 1 | Robot hits don't knock you over | — |
-| Thrifty Crafting | L10 | 5 | Crafting uses 6% fewer ingredients | 30% fewer |
+| Thrifty Crafting | L10 | 5 | Crafting uses 6% fewer ingredients (on average) | 30% fewer |
 | Deep Breath | L10 | 5 | +20% oxygen | +100% |
 | Last Stand | L10 | 5 | −10% damage taken while under 25% HP | −50% |
 | Refinery Tuning | L10 | 5 | Refinery bots near you work 15% faster | 75% faster |
@@ -168,16 +169,16 @@ Each skill has up to 5 ranks, and some have 1 or 3. The table shows rank 1 and m
 | Elemental Ward | L20 | 1 | Immune to fire and poison | — |
 
 Notes:
-- **Thrifty Crafting:** the recipe really costs less. A craft that lists 10 of an item uses 7 at max rank, and a recipe never drops below 1 of each item.
+- **Thrifty Crafting:** the recipe really costs less (the Craftbot's list still shows the full price). Each ingredient costs the listed amount minus the discount, and a leftover fraction is a chance: at 30%, 10 of an item costs 7, 2 costs 1 or 2 (1.4 on average), and a single item is free 3 crafts in 10. So even rank 1 saves on small recipes over time. Crafts started by pipes pay full price.
 - **Refinery Tuning and Refinery Yield:** these work when the player with the skill is within 40 m of the refinery. With several players nearby, the best ranks count.
 - **Stagger Shot:** only works on robots with a stagger meter (Haybots and Totebots).
-- **Knockback:** only works on standard robots.
+- **Knockback:** only works on small robots: Tapebots, Haybots and Totebots (all colours). Bigger robots just take the hit.
 - **Second Wind:** the cooldown resets when you rejoin.
 
 ## Weapons
 
 ### Thunder Cleaver
-You get one when you reach **level 10**, or craft one at a Craftbot.
+Craft it at a Craftbot once its blueprint unlocks at **level 8**.
 
 - **Left click:** a sledgehammer swing (20 damage) with a shorter reach of 2 m, and a lightning crackle when it lands.
 - **Right click:** throw it. It flies straight up to 24 m, strikes the first robot, block or object it touches for **30 damage**, then flies straight back to your hand, handle first. Strength and the Brawler skills apply to the hit.
@@ -190,14 +191,15 @@ You get one when you reach **level 10**, or craft one at a Craftbot.
 - With an unlimited inventory the coil never runs out.
 
 ### Scrapfang Pike
-A scrap-metal spear, held out in front in both hands. For now it is only available through the test command.
+A scrap-metal spear, held out in front in both hands. Craft it at a Craftbot once its blueprint unlocks at **level 10**.
 
 - **Left click:** a quick jab (20 damage, 3.1 m reach).
 - **Hold right click:** brace and draw the spear back to charge. Release to lunge. The lunge carries you forward and does **15 damage** on a quick release, rising to **55** (and a bigger step) after 1.2 seconds. At full charge the spear tip glints. You move slower while braced.
 - Strength and the Brawler skills apply to both. There's a short cooldown after each lunge.
+- **Critical hits:** each jab or lunge has a **12% base crit chance**, plus **1% per Luck point** (soft caps apply: 32% at 20 Luck, 44% at 50). A crit deals **double damage** and flashes the glint at the spear tip.
 
 ### Shock Net Launcher
-Fires an electric net. You get one when you reach **level 5**, or craft one at a Craftbot. It is a pipe-built coil cannon with a wide funnel muzzle, held like the spudgun.
+Fires an electric net. Craft it at a Craftbot once its blueprint unlocks at **level 5**. It is a pipe-built coil cannon with a wide funnel muzzle, held like the spudgun.
 
 - **Left click:** fire a net. A robot it hits takes a small shock (10 damage), is knocked down, and stays trapped under a crackling blue net for **5 seconds**. The Farmbot shakes it off after 2 seconds.
 - **Right click:** aim, like the spudgun.
@@ -206,7 +208,7 @@ Fires an electric net. You get one when you reach **level 5**, or craft one at a
 ## Parts
 
 ### Big Fuel Tank
-A large box tank in the style of the vanilla containers, as long as three Wood Cable Spools. Craft it at a Craftbot.
+A large box tank in the style of the vanilla containers, as long as three Wood Cable Spools. Craft it at a Craftbot (unlocked from the start).
 
 - Holds **1000** Gasoline, Crude Oil or Chemicals, but only one kind at a time. Once it is empty it takes any of the three again.
 - A gauge on each side shows how full it is: five bars, one per 200.
@@ -216,13 +218,14 @@ A large box tank in the style of the vanilla containers, as long as three Wood C
 
 ## Crafting
 
-Any Craftbot (every level) has these at the end of its list, unlocked from the start:
+Any Craftbot (every level) has these at the end of its list. The Big Fuel Tank is unlocked from the start; the others show as locked until their level blueprint (see Level rewards).
 
 | Item | Ingredients | Time |
 |---|---|---|
 | Big Fuel Tank | 80 Metal Block, 10 Circuit Board, 4 Component Kit, 4 Glue | 60 s |
 | Shock Net Launcher | 30 Metal Block, 6 Circuit Board, 2 Component Kit, 5 Battery | 30 s |
 | Thunder Cleaver | 50 Metal Block, 8 Circuit Board, 4 Component Kit, 8 Battery | 45 s |
+| Scrapfang Pike | 30 Scrap Metal, 20 Wood Block, 2 Component Kit, 2 Glue | 25 s |
 
 ## Reset (respec)
 

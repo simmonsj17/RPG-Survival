@@ -73,7 +73,7 @@ end
 
 -- Adds XP. Returns { added, oldLevel, newLevel } or nil if the amount is invalid.
 -- The first level reward (RpgConfig.LEVEL_REWARDS) this profile has reached and not been
--- given yet, or nil.
+-- told about yet, or nil.
 function RpgProgression.dueReward( profile )
 	if type( profile ) ~= "table" or type( profile.quests ) ~= "table" then
 		return nil
@@ -85,6 +85,21 @@ function RpgProgression.dueReward( profile )
 		end
 	end
 	return nil
+end
+
+-- Every level reward this profile has reached (their blueprints should be unlocked).
+function RpgProgression.reachedRewards( profile )
+	local out = {}
+	if type( profile ) ~= "table" then
+		return out
+	end
+	local level = RpgProfile.level( profile )
+	for _, reward in ipairs( RpgConfig.LEVEL_REWARDS ) do
+		if level >= reward.level then
+			out[#out + 1] = reward
+		end
+	end
+	return out
 end
 
 function RpgProgression.addXp( profile, amount )

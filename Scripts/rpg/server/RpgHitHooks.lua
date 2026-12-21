@@ -13,7 +13,7 @@
 RpgHitHooks = RpgHitHooks or {}
 
 local TAG = "[RPG]"
-RpgHitHooks.VERSION = 2
+RpgHitHooks.VERSION = 3 -- 3: hooks know their robot class (Knockback: small robots only)
 
 -- The engine's type() names userdata ("Player", "Unit", "Shape"). Replaceable in tests.
 function RpgHitHooks.isPlayer( x )
@@ -108,11 +108,15 @@ function RpgHitHooks.bloodthirst( unitSelf, attacker )
 	return pcall( sm.event.sendToPlayer, attacker, "sv_e_rpgHeal", { hp = hp } )
 end
 
--- Knockback: a short tumble pushed along the swing (robots built on BaseUnit).
+-- Knockback: a short tumble pushed along the swing, small robots only
+-- (RpgConfig.KNOCKBACK_CLASSES; className is the class the hook was installed on).
 RpgHitHooks.KNOCKBACK_TICKS = 20
 RpgHitHooks.KNOCKBACK_SPEED = 7
 RpgHitHooks.KNOCKBACK_LIFT = 3
-function RpgHitHooks.afterMelee( unitSelf, attacker, hitDirection )
+function RpgHitHooks.afterMelee( unitSelf, attacker, hitDirection, className )
+	if not RpgConfig.KNOCKBACK_CLASSES[className or ""] then
+		return false
+	end
 	local rpg = attackerRpg( attacker )
 	local chance = rpg and type( rpg.mods ) == "table" and rpg.mods.knockbackChance
 	if type( chance ) ~= "number" or chance <= 0 or not alive( unitSelf )
@@ -139,14 +143,14 @@ function RpgHitHooks.afterShot( unitSelf, attacker )
 end
 
 local WRAPPERS = {
-	server_onMelee = function( original )
+	server_onMelee = function( original, className )
 		return function( self, hitPos, attacker, damage, power, hitDirection, ... )
 			local living = alive( self )
 			local results = { original( self, hitPos, attacker, RpgHitHooks.meleeDamage( self, attacker, damage ), power, hitDirection, ... ) }
 			if living then
 				RpgHitHooks.bloodthirst( { unit = self.unit }, attacker ) -- counts the killing blow too
 			end
-			RpgHitHooks.afterMelee( self, attacker, hitDirection )
+			RpgHitHooks.afterMelee( self, attacker, hitDirection, className )
 			return unpack( results )
 		end
 	end,
@@ -162,7 +166,7 @@ local WRAPPERS = {
 
 -- Wraps cls[method] once. A class that only inherits a wrapped handler inherits the
 -- markers too and is left alone (no double scaling).
-function RpgHitHooks.hookMethod( cls, method )
+function RpgHitHooks.hookMethod( cls, method, className )
 	if type( cls ) ~= "table" or type( cls[method] ) ~= "function" then
 		return false
 	end
@@ -177,7 +181,7 @@ function RpgHitHooks.hookMethod( cls, method )
 			return false
 		end
 	end
-	local hook = WRAPPERS[method]( original )
+	local hook = WRAPPERS[method]( original, className )
 	cls[origKey] = original
 	cls[hookKey] = hook
 	cls[verKey] = RpgHitHooks.VERSION
@@ -201,7 +205,7 @@ function RpgHitHooks.ensure()
 	for _, className in ipairs( RpgHitHooks.names ) do
 		local cls = _G[className]
 		for method in pairs( WRAPPERS ) do
-			if RpgHitHooks.hookMethod( cls, method ) then
+			if RpgHitHooks.hookMethod( cls, method, className ) then
 				hooked = hooked or {}
 				hooked[#hooked + 1] = className .. "." .. method
 			end
