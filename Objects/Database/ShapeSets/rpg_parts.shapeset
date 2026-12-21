@@ -1,0 +1,43 @@
+{
+	"partList" : [
+		{
+			"color" : "c52319",
+			"flammable" : false,
+			"hull" : {
+				"col" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Collision/rpg_fuel_tank_col.obj",
+				"margin" : 0.025,
+				"x" : 7,
+				"y" : 7,
+				"z" : 12
+			},
+			"name" : "obj_rpg_fuel_tank",
+			"physicsMaterial" : "Metal",
+			"pipe" : {
+				"openings" : [
+					{ "side" : "Z", "x" : 0, "y" : 2, "z" : 6.0 },
+					{ "side" : "-Z", "x" : 0, "y" : 2, "z" : -6.0 }
+				],
+				"type" : "Container"
+			},
+			"ratings" : {
+				"buoyancy" : 6,
+				"density" : 5,
+				"durability" : 6,
+				"friction" : 4
+			},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Renderable/rpg_fuel_tank.rend",
+			"restrictions" : {
+				"usable" : true
+			},
+			"rotationSet" : "PropFull",
+			"scripted" : {
+				"classname" : "RpgFuelTank",
+				"data" : {},
+				"filename" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Scripts/rpg/parts/RpgFuelTank.lua"
+			},
+			"stackSize" : 1,
+			"sticky" : "+X+Y+Z-X-Y-Z",
+			"uuid" : "dd441fa0-65c8-4e1c-a06b-fff74bc61d03"
+		}
+	]
+}

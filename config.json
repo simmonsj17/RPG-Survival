@@ -1,0 +1,11 @@
+{
+   "baseGameContent": "Survival",
+   "gameScript" : {
+      "class" : "RpgGame",
+      "file" : "$CONTENT_DATA/Scripts/RpgGame.lua"
+   },
+   "playerScript" : {
+      "class" : "RpgPlayer",
+      "file" : "$CONTENT_DATA/Scripts/RpgPlayer.lua"
+   }
+}

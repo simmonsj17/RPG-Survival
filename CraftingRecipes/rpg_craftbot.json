@@ -1,0 +1,35 @@
+[
+	{
+		"itemId": "dd441fa0-65c8-4e1c-a06b-fff74bc61d03",
+		"quantity": 1,
+		"craftTime": 60,
+		"ingredientList": [
+			{ "quantity": 80, "itemId": "8aedf6c2-94e1-4506-89d4-a0227c552f1e" },
+			{ "quantity": 10, "itemId": "f152e4df-bc40-44fb-8d20-3b3ff70cdfe3" },
+			{ "quantity": 4, "itemId": "5530e6a0-4748-4926-b134-50ca9ecb9dcf" },
+			{ "quantity": 4, "itemId": "36335664-6e61-4d44-9876-54f9660a8565" }
+		]
+	},
+	{
+		"itemId": "bb43c76b-4273-4da7-acfa-aee0a7ccb14b",
+		"quantity": 1,
+		"craftTime": 30,
+		"ingredientList": [
+			{ "quantity": 30, "itemId": "8aedf6c2-94e1-4506-89d4-a0227c552f1e" },
+			{ "quantity": 6, "itemId": "f152e4df-bc40-44fb-8d20-3b3ff70cdfe3" },
+			{ "quantity": 2, "itemId": "5530e6a0-4748-4926-b134-50ca9ecb9dcf" },
+			{ "quantity": 5, "itemId": "910a7f2c-52b0-46eb-8873-ad13255539af" }
+		]
+	},
+	{
+		"itemId": "40436bdb-695f-4c7a-b53a-912ba4ba1aae",
+		"quantity": 1,
+		"craftTime": 45,
+		"ingredientList": [
+			{ "quantity": 50, "itemId": "8aedf6c2-94e1-4506-89d4-a0227c552f1e" },
+			{ "quantity": 8, "itemId": "f152e4df-bc40-44fb-8d20-3b3ff70cdfe3" },
+			{ "quantity": 4, "itemId": "5530e6a0-4748-4926-b134-50ca9ecb9dcf" },
+			{ "quantity": 8, "itemId": "910a7f2c-52b0-46eb-8873-ad13255539af" }
+		]
+	}
+]

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <!-- Bottom-center HUD, just above the hotbar -->
+    <!-- width = 50% of screen, so x = 0.25 centers it -->
+    <Widget type="Widget" skin="PanelEmpty" name="RPGPanel" position_real="0.25 0.78 0.50 0.10">
+        <Property key="NeedKey" value="false" />
+        <Property key="NeedMouse" value="false" />
+
+        <!-- EXP BAR: Background with ProgressBar -->
+        <Widget type="Widget" skin="HudBackgroundLarge" name="ExpBarBackground" position_real="0.15 0.35 0.70 0.28">
+            <Widget type="Widget" skin="HudBackgroundShadowLarge" position_real="0.01 0.1 0.98 0.8">
+                <!-- Progress bar background (rounded bar outline) -->
+                <Widget type="ImageBox" skin="ImageBox" name="ProgressBarBG" position_real="0.01 0.2 0.98 0.6">
+                    <Property key="ImageTexture" value="gui_hud_hp_bg.png" />
+                    <Property key="KeepAspectRatio" value="true" />
+                </Widget>
+                <!-- ProgressBar ImageBox (fills inside the rounded background) -->
+                <Widget type="ImageBox" skin="ImageBox" name="ProgressBar" position_real="0.01 0.2 0.98 0.6">
+                    <Property key="ImageTexture" value="$CONTENT_DATA/Gui/SliderImages/Slider/0.png" />
+                    <Property key="KeepAspectRatio" value="true" />
+                </Widget>
+            </Widget>
+        </Widget>
+
+        <!-- OVER-BAR TEXT: centered "XP / Next" -->
+        <Widget type="TextBox" skin="TextBox" name="ExpText" position_real="0.00 0.35 1.00 0.28">
+            <Property key="FontName" value="SM_TextSmall" />
+            <Property key="TextAlign" value="Center VCenter" />
+            <Property key="TextColour" value="1 1 1" />
+            <Property key="TextShadow" value="true" />
+            <Property key="TextShadowColour" value="0 0 0 0.8" />
+            <Property key="Caption" value="0 / 100 EXP" />
+        </Widget>
+
+        <!-- LEFT LABEL: Level -->
+        <Widget type="TextBox" skin="TextBox" name="LevelText" position_real="0.15 0.10 0.30 0.35">
+            <Property key="FontName" value="SM_TextSmall" />
+            <Property key="TextAlign" value="Left VCenter" />
+            <Property key="TextColour" value="1 1 1" />
+            <Property key="TextShadow" value="true" />
+            <Property key="TextShadowColour" value="0 0 0 0.8" />
+            <Property key="Caption" value="Lv. 1" />
+        </Widget>
+
+        <!-- RIGHT LABEL: Stat Points -->
+        <Widget type="TextBox" skin="TextBox" name="StatPointsText" position_real="0.55 0.10 0.30 0.35">
+            <Property key="FontName" value="SM_TextSmall" />
+            <Property key="TextAlign" value="Right VCenter" />
+            <Property key="TextColour" value="1.0 0.85 0.0" />
+            <Property key="TextShadow" value="true" />
+            <Property key="TextShadowColour" value="0 0 0 0.8" />
+            <Property key="Caption" value="SP: 0" />
+        </Widget>
+    </Widget>
+
+    <CodeGeneratorSettings />
+</MyGUI>

@@ -1,0 +1,26 @@
+RPG Survival - Scrap Mechanic custom game
+==========================================
+
+Install and update
+- Close Scrap Mechanic, then double-click "Update RPG Survival.bat".
+  It downloads the latest version and puts it in the right place:
+      %APPDATA%\Axolot Games\Scrap Mechanic\User\User_xxxxxxxx\Mods\RPG Survival
+  Run it again whenever there's a new version. Worlds and characters are kept.
+- Keep a copy of "Update RPG Survival.bat" on your desktop: it works from anywhere.
+- If Windows says "Windows protected your PC", click "More info" > "Run anyway".
+- If it says it can't find the user folder, start Scrap Mechanic once (to the main
+  menu), close it, and run it again.
+
+Play together
+- Both players need the same version (the updater shows it at the end).
+- The host: Play > Custom Games > RPG Survival > new world.
+- The friend: join through Steam (Shift+Tab > Friends > Join Game).
+- The world (and both players' RPG progress) is saved on the host's PC.
+
+In game
+- R (or /rpg in chat) opens the stats and skills screen.
+- Level 5 gives you a Shock Net Launcher, level 10 a Thunder Cleaver.
+- The Craftbot can build the Big Fuel Tank, the Shock Net Launcher and the
+  Thunder Cleaver.
+- RPG_GUIDE.md (inside the mod folder) explains stats, skills, weapons and
+  enemy levels.

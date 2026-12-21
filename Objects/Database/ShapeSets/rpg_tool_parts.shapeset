@@ -1,0 +1,37 @@
+{
+	"partList" : [
+		{
+			"box" : { "x" : 2, "y" : 2, "z" : 2 },
+			"color" : "ffffff",
+			"name" : "obj_rpg_tool_thunder_cleaver",
+			"physicsMaterial" : "Metal",
+			"ratings" : {},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_thunder_cleaver_drop.rend",
+			"showInInventory" : false,
+			"stackSize" : 1,
+			"uuid" : "38cf449e-15cc-4319-90d4-2e5a19e33e06"
+		},
+		{
+			"box" : { "x" : 3, "y" : 3, "z" : 3 },
+			"color" : "ffffff",
+			"name" : "obj_rpg_tool_scrapfang_pike",
+			"physicsMaterial" : "Metal",
+			"ratings" : {},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_scrapfang_pike_drop.rend",
+			"showInInventory" : false,
+			"stackSize" : 1,
+			"uuid" : "d29f556a-97ab-41ad-a0d2-e114e8aedbe5"
+		},
+		{
+			"box" : { "x" : 2, "y" : 2, "z" : 2 },
+			"color" : "ffffff",
+			"name" : "obj_rpg_tool_shock_launcher",
+			"physicsMaterial" : "Metal",
+			"ratings" : {},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_shock_launcher_drop.rend",
+			"showInInventory" : false,
+			"stackSize" : 1,
+			"uuid" : "a322eb14-62c9-4830-b258-62eb179a4b55"
+		}
+	]
+}

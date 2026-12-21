@@ -1,0 +1,54 @@
+{
+	"lodList": [
+		{
+			"animationList": [
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_jab.dae",
+					"name": "spudgun_shoot"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_jab.dae",
+					"name": "spudgun_crouch_shoot"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_hold.dae",
+					"name": "spudgun_aim"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_hold.dae",
+					"name": "spudgun_crouch_aim"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_hold.dae",
+					"name": "spudgun_aim_idle"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_draw.dae",
+					"name": "spudgun_aim_into"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_lunge.dae",
+					"name": "spudgun_aim_shoot"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_lunge.dae",
+					"name": "spudgun_crouch_aim_shoot"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_lunge.dae",
+					"name": "spudgun_aim_exit"
+				}
+			],
+			"includes": [
+				"POSITION",
+				"UV0",
+				"NORMAL",
+				"TANGENTS",
+				"BLEND_INDICES",
+				"BLEND_WEIGHTS"
+			],
+			"maxViewDistance": 1000.0,
+			"mesh": "$CONTENT_DATA/Tools/Animations/rpg_pike_rest.dae"
+		}
+	]
+}

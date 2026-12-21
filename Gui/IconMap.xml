@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Resource" version="1.1">
+    <Resource type="ResourceImageSet" name="ItemIconsSet0">
+        <Group name="ItemIcons" texture="IconMap.png" size="96 96">
+            <Index name="Empty">
+                <Frame point="0 0"/>
+            </Index>
+            <Index name="40436bdb-695f-4c7a-b53a-912ba4ba1aae">
+                <Frame point="0 0"/>
+            </Index>
+            <Index name="bb43c76b-4273-4da7-acfa-aee0a7ccb14b">
+                <Frame point="192 0"/>
+            </Index>
+            <Index name="d0c5731d-741e-4f83-8076-378ee30b7152">
+                <Frame point="96 0"/>
+            </Index>
+            <Index name="dd441fa0-65c8-4e1c-a06b-fff74bc61d03">
+                <Frame point="288 0"/>
+            </Index>
+        </Group>
+    </Resource>
+</MyGUI>

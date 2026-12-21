@@ -1,0 +1,37 @@
+{
+	"40436bdb-695f-4c7a-b53a-912ba4ba1aae": {
+		"title": "Thunder Cleaver",
+		"upperCaseTitle": "THUNDER CLEAVER",
+		"description": "A coil-powered workshop axe. Left click to swing. Right click to throw it: it smashes the first thing it hits, then flies back to your hand."
+	},
+	"38cf449e-15cc-4319-90d4-2e5a19e33e06": {
+		"title": "Thunder Cleaver",
+		"upperCaseTitle": "THUNDER CLEAVER",
+		"description": "A coil-powered workshop axe."
+	},
+	"d0c5731d-741e-4f83-8076-378ee30b7152": {
+		"title": "Scrapfang Pike",
+		"upperCaseTitle": "SCRAPFANG PIKE",
+		"description": "A scrap-metal spear on a wooden shaft. Left click to stab. Hold right click to brace and charge, release to lunge: the longer the charge, the harder the hit. It glints when fully charged."
+	},
+	"d29f556a-97ab-41ad-a0d2-e114e8aedbe5": {
+		"title": "Scrapfang Pike",
+		"upperCaseTitle": "SCRAPFANG PIKE",
+		"description": "A scrap-metal spear on a wooden shaft."
+	},
+	"a322eb14-62c9-4830-b258-62eb179a4b55": {
+		"title": "Shock Net Launcher",
+		"upperCaseTitle": "SHOCK NET LAUNCHER",
+		"description": "A battery-powered coil cannon that fires electric nets."
+	},
+	"bb43c76b-4273-4da7-acfa-aee0a7ccb14b": {
+		"title": "Shock Net Launcher",
+		"upperCaseTitle": "SHOCK NET LAUNCHER",
+		"description": "Fires an electric net. A robot it hits takes a small shock and is knocked down, trapped under the net for 5 seconds (big bosses only shortly). Runs on batteries: 5 shots per battery."
+	},
+	"dd441fa0-65c8-4e1c-a06b-fff74bc61d03": {
+		"title": "Big Fuel Tank",
+		"upperCaseTitle": "BIG FUEL TANK",
+		"description": "A big tank for carrying fluids: holds 1000 Gasoline, Crude Oil or Chemicals, one kind at a time (it takes any kind again once empty). Vacuum pipe ports on both ends and a fill gauge on each side. Connect it to an engine to run on its gasoline."
+	}
+}

@@ -1,0 +1,12 @@
+{
+   "effectSetList" : [
+      {
+         "path" : "$CONTENT_DATA/Effects/Database/EffectSets/example.effectset",
+         "showInEditor" : true
+      },
+      {
+         "path" : "$CONTENT_DATA/Effects/Database/EffectSets/rpg_weapons.effectset",
+         "showInEditor" : true
+      }
+   ]
+}

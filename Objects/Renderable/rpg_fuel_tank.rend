@@ -1,0 +1,36 @@
+{
+	"lodList": [
+		{
+			"mesh": "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Mesh/rpg_fuel_tank.dae",
+			"subMeshList": [
+				{
+					"custom": { "metalProfile": "DifAsgNor_Painted" },
+					"material": "DifAsgNor_Metal",
+					"textureList": [
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Textures/rpg_fuel_tank_dif.tga",
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Textures/rpg_fuel_tank_asg.tga",
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Textures/rpg_fuel_tank_nor.tga"
+					]
+				},
+				{
+					"custom": { "metalProfile": "DifAsgNor_LowReflection" },
+					"material": "DifAsgNor_Metal",
+					"textureList": [
+						"$SURVIVAL_DATA/Objects/Textures/containers/obj_interactive_container_connectorpoint_dif.tga",
+						"$SURVIVAL_DATA/Objects/Textures/containers/obj_interactive_container_connectorpoint_asg.tga",
+						"$SURVIVAL_DATA/Objects/Textures/containers/obj_interactive_container_connectorpoint_nor.tga"
+					]
+				},
+				{
+					"custom": { "uv0": { "u": 1.0, "v": 0.167 } },
+					"material": "UVAnimDifAsgNor",
+					"textureList": [
+						"$SURVIVAL_DATA/Objects/Textures/containers/obj_containers_screen_dif.tga",
+						"$SURVIVAL_DATA/Objects/Textures/containers/obj_containers_screen_asg.tga",
+						"$SURVIVAL_DATA/Objects/Textures/containers/obj_containers_screen_nor.tga"
+					]
+				}
+			]
+		}
+	]
+}

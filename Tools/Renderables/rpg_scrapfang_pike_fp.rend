@@ -1,0 +1,19 @@
+{
+	"lodList": [
+		{
+			"includes": [ "POSITION", "UV0", "NORMAL", "TANGENTS", "BLEND_INDICES", "BLEND_WEIGHTS" ],
+			"maxViewDistance": 1000.0,
+			"mesh": "$CONTENT_DATA/Tools/Mesh/rpg_scrapfang_pike_fp.dae",
+			"subMeshList": [
+				{
+					"material": "DifAsgNor",
+					"textureList": [
+						"$CONTENT_DATA/Tools/Textures/rpg_scrapfang_pike_dif.tga",
+						"$CONTENT_DATA/Tools/Textures/rpg_scrapfang_pike_asg.tga",
+						"$CONTENT_DATA/Tools/Textures/rpg_scrapfang_pike_nor.tga"
+					]
+				}
+			]
+		}
+	]
+}

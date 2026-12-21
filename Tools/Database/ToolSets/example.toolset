@@ -1,0 +1,61 @@
+{
+	"toolList": [
+		{
+			"previewRenderable": "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_thunder_cleaver_item.rend",
+			"previewRotation": [
+				-1,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				1,
+				0
+			],
+			"script": {
+				"class": "RpgThrowHammer",
+				"file": "$CONTENT_DATA/Scripts/rpg/tools/RpgThrowHammer.lua"
+			},
+			"uuid": "40436bdb-695f-4c7a-b53a-912ba4ba1aae"
+		},
+		{
+			"previewRenderable": "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_scrapfang_pike_item.rend",
+			"previewRotation": [
+				-1,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				1,
+				0
+			],
+			"script": {
+				"class": "RpgPike",
+				"file": "$CONTENT_DATA/Scripts/rpg/tools/RpgPike.lua"
+			},
+			"uuid": "d0c5731d-741e-4f83-8076-378ee30b7152"
+		},
+		{
+			"previewRenderable": "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_shock_launcher.rend",
+			"previewRotation": [
+				-1,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				1,
+				0
+			],
+			"script": {
+				"class": "RpgNetLauncher",
+				"file": "$CONTENT_DATA/Scripts/rpg/tools/RpgNetLauncher.lua"
+			},
+			"uuid": "bb43c76b-4273-4da7-acfa-aee0a7ccb14b"
+		}
+	]
+}

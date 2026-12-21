@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><contributor><authoring_tool>RPG Survival converter</authoring_tool></contributor><unit meter="0.010000" name="centimeter"/><up_axis>Y_UP</up_axis></asset>
+  <library_animations>
+    <animation id="jnt_rpg_pike-anim" name="jnt_rpg_pike"><animation><source id="jnt_rpg_pike-input"><float_array id="jnt_rpg_pike-input-array" count="4">0.000000 0.080000 0.180000 0.450000</float_array><technique_common><accessor source="#jnt_rpg_pike-input-array" count="4"><param name="TIME" type="float"/></accessor></technique_common></source><source id="jnt_rpg_pike-output"><float_array id="jnt_rpg_pike-output-array" count="64">1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 -0.900000 0.000000 0.000000 0.000000 1.000000
+1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 2.000000 0.000000 0.000000 0.000000 1.000000
+1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 2.000000 0.000000 0.000000 0.000000 1.000000
+1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000</float_array><technique_common><accessor source="#jnt_rpg_pike-output-array" count="4" stride="16"><param type="float4x4"/></accessor></technique_common></source><source id="jnt_rpg_pike-interp"><Name_array id="jnt_rpg_pike-interp-array" count="4">LINEAR LINEAR LINEAR LINEAR</Name_array><technique_common><accessor source="#jnt_rpg_pike-interp-array" count="4"><param type="name"/></accessor></technique_common></source><sampler id="jnt_rpg_pike-sampler"><input semantic="INPUT" source="#jnt_rpg_pike-input"/><input semantic="OUTPUT" source="#jnt_rpg_pike-output"/><input semantic="INTERPOLATION" source="#jnt_rpg_pike-interp"/></sampler><channel source="#jnt_rpg_pike-sampler" target="jnt_rpg_pike/matrix"/></animation></animation>
+  </library_animations>
+  <library_visual_scenes>
+    <visual_scene id="rpg_pike_lunge" name="rpg_pike_lunge">
+      <node name="jnt_right_weapon" id="jnt_right_weapon" sid="jnt_right_weapon" type="JOINT"><matrix sid="matrix">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>
+        <node name="jnt_rpg_pike" id="jnt_rpg_pike" sid="jnt_rpg_pike" type="JOINT"><matrix sid="matrix">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>
+          <node name="pejnt_barrel" id="pejnt_barrel" sid="pejnt_barrel" type="JOINT"><matrix sid="matrix">1.000000 0.000000 0.000000 0.620007 0.000000 1.000000 0.000000 -0.004593 0.000000 0.000000 1.000000 4.646450 0.000000 0.000000 0.000000 1.000000</matrix></node>
+        </node>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#rpg_pike_lunge"/></scene>
+</COLLADA>

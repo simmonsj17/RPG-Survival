@@ -1,0 +1,465 @@
+{
+	"RPG - Thrown Hammer": {
+		"effectList": [
+			{
+				"type": "renderable",
+				"renderable": [
+					"$CONTENT_DATA/Tools/Renderables/rpg_thunder_cleaver_preview.rend"
+				],
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"offsetScale": [
+					1.0,
+					1.0,
+					1.0
+				],
+				"rotation": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		]
+	},
+	"RPG - Hammer Lightning": {
+		"effectList": [
+			{
+				"type": "particle",
+				"name": "p_totebot_sparks",
+				"delay": 0.0
+			},
+			{
+				"type": "audio",
+				"audio": [
+					"event:/amb/3D/electric_spark"
+				],
+				"delay": 0.0
+			},
+			{
+				"type": "pointLight",
+				"additive": true,
+				"color": [
+					0.55,
+					0.75,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": 0.08,
+				"intensity": 6.0,
+				"radius": 5.2,
+				"offset": [
+					0.0,
+					0.0,
+					0.5
+				]
+			},
+			{
+				"type": "pointLight",
+				"name": "",
+				"color": [
+					0.55,
+					0.75,
+					1.0,
+					1.0
+				],
+				"delay": 0.08,
+				"duration": 0.2,
+				"intensity": 3.0,
+				"radius": 3.9,
+				"offset": [
+					0.0,
+					0.0,
+					0.5
+				],
+				"parameters": [
+					"intensity"
+				]
+			}
+		],
+		"parameterCurves": {
+			"intensity": {
+				"timeline": [
+					{
+						"time": 0.0,
+						"value": 1.0
+					},
+					{
+						"time": 1.0,
+						"value": 0.0
+					}
+				]
+			}
+		},
+		"parameterList": {
+			"intensity": 4.0
+		}
+	},
+	"RPG - Hammer Lightning Charged": {
+		"effectList": [
+			{
+				"type": "particle",
+				"name": "p_totebot_sparks",
+				"delay": 0.0
+			},
+			{
+				"type": "particle",
+				"name": "p_trashbot_battery_takingdamage",
+				"delay": 0.0,
+				"attached": false,
+				"direction": [
+					0.0,
+					1.0,
+					0.0
+				],
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			},
+			{
+				"type": "particle",
+				"name": "p_construct_weldtool_active",
+				"delay": 0.0,
+				"attached": false,
+				"direction": [
+					0.0,
+					1.0,
+					0.0
+				],
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			},
+			{
+				"type": "audio",
+				"audio": [
+					"event:/amb/3D/electric_spark"
+				],
+				"delay": 0.0
+			},
+			{
+				"type": "pointLight",
+				"additive": true,
+				"color": [
+					0.45,
+					0.7,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": 0.1,
+				"intensity": 8.0,
+				"radius": 7.0,
+				"offset": [
+					0.0,
+					0.0,
+					0.5
+				]
+			},
+			{
+				"type": "pointLight",
+				"name": "",
+				"color": [
+					0.45,
+					0.7,
+					1.0,
+					1.0
+				],
+				"delay": 0.1,
+				"duration": 0.25,
+				"intensity": 4.0,
+				"radius": 5.0,
+				"offset": [
+					0.0,
+					0.0,
+					0.5
+				],
+				"parameters": [
+					"intensity"
+				]
+			}
+		],
+		"parameterCurves": {
+			"intensity": {
+				"timeline": [
+					{
+						"time": 0.0,
+						"value": 1.0
+					},
+					{
+						"time": 1.0,
+						"value": 0.0
+					}
+				]
+			}
+		},
+		"parameterList": {
+			"intensity": 4.0
+		}
+	},
+	"RPG - Pike Shine": {
+		"effectList": [
+			{
+				"type": "particle",
+				"name": "p_hvs_mediumcrystal_shine",
+				"delay": 0.0
+			},
+			{
+				"type": "audio",
+				"audio": [
+					"event:/tools/builderguide/finish_section"
+				],
+				"delay": 0.0
+			},
+			{
+				"type": "pointLight",
+				"color": [
+					1.0,
+					0.92,
+					0.75,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": 0.2,
+				"intensity": 3.0,
+				"radius": 2.5,
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		]
+	},
+	"RPG - Cleaver Glow": {
+		"dontHideWithCharacter": true,
+		"effectList": [
+			{
+				"type": "pointLight",
+				"color": [
+					0.45,
+					0.7,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": -1.0,
+				"intensity": 2.0,
+				"radius": 2.5,
+				"disableVolumetric": true,
+				"shadowMode": 2,
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		]
+	},
+	"RPG - Net Flight": {
+		"effectList": [
+			{
+				"type": "renderable",
+				"renderable": [
+					"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_shock_net.rend"
+				],
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"delay": 0.0,
+				"duration": -1.0
+			},
+			{
+				"type": "pointLight",
+				"color": [
+					0.45,
+					0.72,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": -1.0,
+				"intensity": 1.5,
+				"radius": 2.5,
+				"disableVolumetric": true,
+				"shadowMode": 2,
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		]
+	},
+	"RPG - Net Trap": {
+		"effectList": [
+			{
+				"type": "renderable",
+				"renderable": [
+					"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_shock_net.rend"
+				],
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"delay": 0.0,
+				"duration": -1.0
+			},
+			{
+				"type": "pointLight",
+				"color": [
+					0.45,
+					0.72,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": -1.0,
+				"intensity": 2.0,
+				"radius": 3.5,
+				"disableVolumetric": true,
+				"shadowMode": 2,
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			},
+			{
+				"type": "audio",
+				"audio": [
+					"event:/amb/3D/electric_spark"
+				],
+				"delay": 0.0
+			},
+			{
+				"type": "particle",
+				"name": "p_totebot_sparks",
+				"delay": 0.0
+			}
+		]
+	},
+	"RPG - Net Spark": {
+		"effectList": [
+			{
+				"type": "particle",
+				"name": "p_totebot_sparks",
+				"delay": 0.0
+			},
+			{
+				"type": "pointLight",
+				"color": [
+					0.45,
+					0.72,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": 0.08,
+				"intensity": 2.5,
+				"radius": 1.5,
+				"disableVolumetric": true,
+				"shadowMode": 2,
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		]
+	},
+	"RPG - Net Fizzle": {
+		"effectList": [
+			{
+				"type": "particle",
+				"name": "p_totebot_sparks",
+				"delay": 0.0
+			},
+			{
+				"type": "audio",
+				"audio": [
+					"event:/amb/3D/electric_spark"
+				],
+				"delay": 0.0
+			},
+			{
+				"type": "pointLight",
+				"color": [
+					0.45,
+					0.72,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": 0.15,
+				"intensity": 3.0,
+				"radius": 2.5,
+				"disableVolumetric": true,
+				"shadowMode": 2,
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		]
+	},
+	"RPG - Net Strand": {
+		"effectList": [
+			{
+				"type": "renderable",
+				"renderable": [
+					"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_net_strand.rend"
+				],
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"delay": 0.0,
+				"duration": -1.0
+			}
+		]
+	},
+	"RPG - Net Glow": {
+		"effectList": [
+			{
+				"type": "pointLight",
+				"color": [
+					0.45,
+					0.72,
+					1.0,
+					1.0
+				],
+				"delay": 0.0,
+				"duration": -1.0,
+				"intensity": 2.0,
+				"radius": 3.5,
+				"disableVolumetric": true,
+				"shadowMode": 2,
+				"offset": [
+					0.0,
+					0.0,
+					0.0
+				]
+			},
+			{
+				"type": "audio",
+				"audio": [
+					"event:/amb/3D/electric_spark"
+				],
+				"delay": 0.0
+			}
+		]
+	}
+}

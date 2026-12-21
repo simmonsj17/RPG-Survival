@@ -1,0 +1,19 @@
+{
+	"lodList": [
+		{
+			"includes": [ "POSITION", "UV0", "NORMAL", "TANGENTS" ],
+			"maxViewDistance": 1000.0,
+			"mesh": "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Mesh/rpg_scrapfang_pike_drop.dae",
+			"subMeshList": [
+				{
+					"material": "DifAsgNor",
+					"textureList": [
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Textures/rpg_scrapfang_pike_dif.tga",
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Textures/rpg_scrapfang_pike_asg.tga",
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Textures/rpg_scrapfang_pike_nor.tga"
+					]
+				}
+			]
+		}
+	]
+}

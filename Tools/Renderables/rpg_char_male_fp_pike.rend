@@ -1,0 +1,52 @@
+{
+	"lodList": [
+		{
+			"animationList": [
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_idle.dae",
+					"name": "rpgpike_fp_idle",
+					"looping": true
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_equip.dae",
+					"name": "rpgpike_fp_equip"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_unequip.dae",
+					"name": "rpgpike_fp_unequip"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_jab.dae",
+					"name": "rpgpike_fp_jab"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_draw.dae",
+					"name": "rpgpike_fp_draw"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_hold.dae",
+					"name": "rpgpike_fp_hold",
+					"looping": true
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_lunge.dae",
+					"name": "rpgpike_fp_lunge"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_sprint_into.dae",
+					"name": "rpgpike_fp_sprint_into"
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_sprint_idle.dae",
+					"name": "rpgpike_fp_sprint_idle",
+					"looping": true
+				},
+				{
+					"file": "$CONTENT_DATA/Tools/Animations/rpg_pike_fp_sprint_exit.dae",
+					"name": "rpgpike_fp_sprint_exit"
+				}
+			],
+			"maxViewDistance": 1000.0
+		}
+	]
+}
