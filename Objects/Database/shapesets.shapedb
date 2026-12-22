@@ -1,3 +1,3 @@
 {
-   "shapeSetList" : [ "$CONTENT_DATA/Objects/Database/ShapeSets/example.shapeset", "$CONTENT_DATA/Objects/Database/ShapeSets/rpg_tool_parts.shapeset", "$CONTENT_DATA/Objects/Database/ShapeSets/rpg_parts.shapeset" ]
+   "shapeSetList" : [ "$CONTENT_DATA/Objects/Database/ShapeSets/example.shapeset", "$CONTENT_DATA/Objects/Database/ShapeSets/rpg_tool_parts.shapeset", "$CONTENT_DATA/Objects/Database/ShapeSets/rpg_parts.shapeset", "$CONTENT_DATA/Objects/Database/ShapeSets/rpg_fx_parts.shapeset" ]
 }

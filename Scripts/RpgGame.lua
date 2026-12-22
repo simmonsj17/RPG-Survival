@@ -24,7 +24,7 @@ dofile( "$CONTENT_DATA/Scripts/rpg/server/RpgNetStun.lua" )
 ---@class RpgGame : SurvivalGame
 RpgGame = class( SurvivalGame )
 
-RpgGame.BUILD = "blueprints-1"
+RpgGame.BUILD = "recycler-1"
 
 local TAG = "[RPG]"
 
@@ -182,6 +182,7 @@ function RpgGame.bindChatCommands( self )
 		sm.game.bindChatCommand( "/rpgpike", {}, "cl_onChatCommand", "[RPG test] Give yourself a Scrapfang Pike (host only)" )
 		sm.game.bindChatCommand( "/rpgnet", {}, "cl_onChatCommand", "[RPG test] Give yourself a Shock Net Launcher (host only)" )
 		sm.game.bindChatCommand( "/rpgtank", {}, "cl_onChatCommand", "[RPG test] Give yourself a Big Fuel Tank (host only)" )
+		sm.game.bindChatCommand( "/rpgrecycler", {}, "cl_onChatCommand", "[RPG test] Give yourself a Recycler (host only)" )
 		sm.game.bindChatCommand( "/rpgpikepose", { { "string", "pose", true } }, "cl_onChatCommand", "[RPG test] Freeze the pike's first-person arms: idle, jab, draw, lunge, sprint, off" )
 		sm.game.bindChatCommand( "/rpgbattery", { { "int", "amount", true } }, "cl_onChatCommand", "[RPG test] Give yourself batteries, default 10 (host only)" )
 		sm.game.bindChatCommand( "/rpghammersize", {}, "cl_onChatCommand", "[RPG test] Next size for the thrown hammer" )
@@ -226,6 +227,8 @@ function RpgGame.cl_onChatCommand( self, params )
 		self.network:sendToServer( "sv_rpgDevNet" )
 	elseif cmd == "/rpgtank" then
 		self.network:sendToServer( "sv_rpgDevTank" )
+	elseif cmd == "/rpgrecycler" then
+		self.network:sendToServer( "sv_rpgDevRecycler" )
 	elseif cmd == "/rpgbattery" then
 		self.network:sendToServer( "sv_rpgDevBattery", { amount = params[2] } )
 	elseif cmd == "/rpgxp" then
@@ -291,6 +294,14 @@ function RpgGame.sv_rpgDevTank( self, _, sender )
 		return
 	end
 	sm.event.sendToPlayer( sender, "sv_e_rpgDevTank" )
+end
+
+-- TEST ONLY: host gives themselves a Recycler.
+function RpgGame.sv_rpgDevRecycler( self, _, sender )
+	if sender == nil or not sm.exists( sender ) or sender ~= sm.player.getHostPlayer() then
+		return
+	end
+	sm.event.sendToPlayer( sender, "sv_e_rpgDevRecycler" )
 end
 
 -- TEST ONLY: host gives themselves batteries for the Thunder Cleaver coil.

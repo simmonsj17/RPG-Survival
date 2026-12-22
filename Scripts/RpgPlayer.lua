@@ -517,6 +517,17 @@ function RpgPlayer.sv_e_rpgDevTank( self, _, networkSender )
 	sm.container.endTransaction()
 end
 
+-- TEST ONLY: host gives themselves a Recycler (RpgGame /rpgrecycler).
+function RpgPlayer.sv_e_rpgDevRecycler( self, _, networkSender )
+	if networkSender ~= nil then
+		return
+	end
+	local inventory = self.player:getInventory()
+	sm.container.beginTransaction()
+	sm.container.collect( inventory, sm.uuid.new( RpgConfig.RECYCLER.uuid ), 1, true )
+	sm.container.endTransaction()
+end
+
 -- TEST ONLY: host gives themselves a Scrapfang Pike (RpgGame /rpgpike).
 function RpgPlayer.sv_e_rpgDevPike( self, _, networkSender )
 	if networkSender ~= nil then

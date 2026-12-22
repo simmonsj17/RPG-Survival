@@ -30,6 +30,7 @@ RpgCrafting.ITEMS = {
 	"bb43c76b-4273-4da7-acfa-aee0a7ccb14b", -- Shock Net Launcher
 	"40436bdb-695f-4c7a-b53a-912ba4ba1aae", -- Thunder Cleaver
 	"d0c5731d-741e-4f83-8076-378ee30b7152", -- Scrapfang Pike
+	"9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc", -- Recycler
 }
 
 local function exists( uid )

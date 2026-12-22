@@ -33,5 +33,10 @@
 		"title": "Big Fuel Tank",
 		"upperCaseTitle": "BIG FUEL TANK",
 		"description": "A big tank for carrying fluids: holds 1000 Gasoline, Crude Oil or Chemicals, one kind at a time (it takes any kind again once empty). Vacuum pipe ports on both ends and a fill gauge on each side. Connect it to an engine to run on its gasoline."
+	},
+	"9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc": {
+		"title": "Recycler",
+		"upperCaseTitle": "RECYCLER",
+		"description": "Breaks crafted items back down into what they were crafted from. Put items in its input and the resources go down the vacuum pipe port on its right side into a connected chest, one item at a time (it waits until a chest is connected). Returns 75% of the crafting cost (less if someone has Thrifty Crafting, so crafting and recycling can't make resources from nothing). Anything without a crafting recipe passes straight through to the chest."
 	}
 }

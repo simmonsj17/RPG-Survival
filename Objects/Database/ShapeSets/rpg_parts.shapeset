@@ -38,6 +38,40 @@
 			"stackSize" : 1,
 			"sticky" : "+X+Y+Z-X-Y-Z",
 			"uuid" : "dd441fa0-65c8-4e1c-a06b-fff74bc61d03"
+		},
+		{
+			"box" : { "x" : 8, "y" : 7, "z" : 6 },
+			"carryItem" : true,
+			"color" : "e8a020",
+			"flammable" : false,
+			"name" : "obj_rpg_recycler",
+			"physicsMaterial" : "Mechanical",
+			"pipe" : {
+				"openings" : [
+					{ "direction" : "output", "side" : "+X", "x" : 4.0, "y" : -1.0, "z" : 0.5 }
+				],
+				"outputContainerIndex" : 1,
+				"type" : "Interactable"
+			},
+			"ratings" : {
+				"buoyancy" : 3,
+				"density" : 3,
+				"durability" : 7,
+				"friction" : 6
+			},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Renderable/rpg_recycler.rend",
+			"restrictions" : {
+				"usable" : true
+			},
+			"rotationSet" : "PropYX",
+			"scripted" : {
+				"classname" : "RpgRecycler",
+				"data" : {},
+				"filename" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Scripts/rpg/parts/RpgRecycler.lua"
+			},
+			"stackSize" : 1,
+			"sticky" : "-Y+Y-X+X",
+			"uuid" : "9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc"
 		}
 	]
 }

@@ -34,9 +34,9 @@ Reaching these levels unlocks a **blueprint** at the Craftbot, with a yellow ban
 |---|---|
 | 5 | Shock Net Launcher |
 | 8 | Thunder Cleaver |
-| 10 | Scrapfang Pike |
+| 10 | Scrapfang Pike, Recycler |
 
-Blueprints are shared by the world, like the base game's: in co-op, the first player to reach the level unlocks it for everyone, and each player still sees the banner when they get there. All three are tools, so like the vanilla tools they stay in your inventory when you die.
+Blueprints are shared by the world, like the base game's: in co-op, the first player to reach the level unlocks it for everyone, and each player still sees the banner when they get there. The three weapons are tools, so like the vanilla tools they stay in your inventory when you die (the Recycler is a part and drops like any other).
 
 ### XP needed (total)
 
@@ -216,6 +216,17 @@ A large box tank in the style of the vanilla containers, as long as three Wood C
 - Connect it to an engine like a gas canister to run the engine on its gasoline.
 - The body panels take paint; the straps, frames and ports stay bare metal.
 
+### Recycler
+A station that breaks crafted items back down into what they were crafted from. Unlocked at level 10; craft it at a Craftbot.
+
+- **Connect a chest:** the blank right side has a green vacuum pipe port. Run a vacuum pipe from it to a chest (or several): the resources go down the pipe into the first chest with room, like the Refinery's output. With no chest connected it waits, and its window says "CONNECT A CHEST TO THE PIPE PORT".
+- Press **E** to open its input, with your backpack below. Anything fits. Items with a crafting recipe (Craftbot, Workbench, portable Craftbot, Sawbot wedges, and this mod's items) are recycled, and so are upgraded parts (suspensions, engines, seats, drills level 2 and up), which give back the level-1 part's materials plus the Component Kits spent upgrading them; anything else (resources, food) goes straight down the pipe as it is.
+- It recycles one item at a time, taking a quarter of the item's crafting time (at least 0.25 s, at most 10 s). The window's title shows what it's recycling.
+- You get back **75%** of the item's crafting cost. Fractions aren't lost: the Recycler keeps them and pays out a whole item once they add up, so 40 wood blocks that took 4 wood to craft give back 3 wood.
+- Thrifty Crafting lowers the return to 75% of what crafting the item costs the thriftiest player in the world (at 30% off, 52.5%), so crafting and recycling can't make resources from nothing.
+- While it works, the shredder rollers in the hopper spin, it grinds like the Sawbot, and small sparks fly off the rollers.
+- If the chests are full it waits ("CHEST FULL") until there's room. Picking it up with items inside carries it like a chest.
+
 ## Crafting
 
 Any Craftbot (every level) has these at the end of its list. The Big Fuel Tank is unlocked from the start; the others show as locked until their level blueprint (see Level rewards).
@@ -226,6 +237,7 @@ Any Craftbot (every level) has these at the end of its list. The Big Fuel Tank i
 | Shock Net Launcher | 30 Metal Block, 6 Circuit Board, 2 Component Kit, 5 Battery | 30 s |
 | Thunder Cleaver | 50 Metal Block, 8 Circuit Board, 4 Component Kit, 8 Battery | 45 s |
 | Scrapfang Pike | 30 Scrap Metal, 20 Wood Block, 2 Component Kit, 2 Glue | 25 s |
+| Recycler | 60 Metal Block, 10 Circuit Board, 5 Component Kit, 4 Glue | 60 s |
 
 ## Reset (respec)
 

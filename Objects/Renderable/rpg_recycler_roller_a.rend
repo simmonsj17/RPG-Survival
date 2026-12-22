@@ -1,0 +1,18 @@
+{
+	"lodList": [
+		{
+			"mesh": "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Mesh/rpg_recycler_roller_a.dae",
+			"subMeshList": [
+				{
+					"custom": { "metalProfile": "DifAsgNor_Painted" },
+					"material": "DifAsgNor_Metal",
+					"textureList": [
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Textures/rpg_recycler_dif.tga",
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Textures/rpg_recycler_asg.tga",
+						"$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Textures/rpg_recycler_nor.tga"
+					]
+				}
+			]
+		}
+	]
+}

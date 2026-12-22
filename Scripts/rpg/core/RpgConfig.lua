@@ -138,6 +138,7 @@ RpgConfig.LEVEL_REWARDS = {
 	{ level = 5, key = "rpgBlueprint:netLauncher", uuid = "bb43c76b-4273-4da7-acfa-aee0a7ccb14b", name = "Shock Net Launcher" },
 	{ level = 8, key = "rpgBlueprint:thunderCleaver", uuid = "40436bdb-695f-4c7a-b53a-912ba4ba1aae", name = "Thunder Cleaver" },
 	{ level = 10, key = "rpgBlueprint:scrapfangPike", uuid = "d0c5731d-741e-4f83-8076-378ee30b7152", name = "Scrapfang Pike" },
+	{ level = 10, key = "rpgBlueprint:recycler", uuid = "9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc", name = "Recycler" },
 }
 -- Craftbot recipes open from the start.
 RpgConfig.START_RECIPES = { "dd441fa0-65c8-4e1c-a06b-fff74bc61d03" } -- Big Fuel Tank
@@ -444,6 +445,44 @@ RpgConfig.ENEMY = {
 		MinerbotUnit      = { name = "Minerbot",       elite = true, unit = "unit_minerbot" },
 		FarmbotUnit       = { name = "Farmbot",        elite = false },
 	},
+}
+
+-- Recycler (owner, 2026-12-22): a station that turns crafted items back into what they
+-- were crafted from, at 75% (RpgRecycle has the rules). Items go in the input grid, one is
+-- recycled at a time, the resources land in the output grid. Unlocked at level 10.
+RpgConfig.RECYCLER = {
+	uuid = "9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc",
+	returnRate = 0.75,
+	inputSlots = 10,
+	outputSlots = 20,
+	-- recycling one item takes this share of its crafting time, within these seconds
+	timeFactor = 0.25, minTime = 0.25, maxTime = 10,
+	-- recipe sets searched for what an item is made of, first match wins
+	sets = { "rpg_craftbot", "craftbot_*", "workbench", "portablecrafter", "sawtable" },
+	exclude = {},
+	-- the shredder rollers: separate models (rpg_fx_parts, not items) drawn with vanilla's
+	-- ShapeRenderable effect at their axis (part-local metres) and spun about X while working
+	rollers = {
+		{ uuid = "72d055c1-2114-417d-91c1-b209513a8359", axis = { 0, 0.6031, -0.2313 }, dir = 1 },
+		{ uuid = "89b8a56c-057d-4493-a3a7-d48100bacc21", axis = { 0, 0.5750, 0.1741 }, dir = -1 },
+	},
+	spinSpeed = 7,     -- radians per second at full speed
+	spinRamp = 2.5,    -- full speed is reached (and lost) in 1 / spinRamp seconds
+	-- vanilla effects while working (part-local metres). The refinery's work effect and the
+	-- mine elevator's cog sparks were far too big here (owner, 2026-12-22): the sawbot's saw
+	-- loop instead, and the small environment sparks as bursts along the rollers.
+	grindEffect = "Sawtable - Sawloop", sparkEffect = "Enviroment - Sparks_small",
+	finishEffect = "Sawtable - Finish",
+	hopperCentre = { 0, 0.62, -0.01 },
+	-- the saw loop's spinning sparks: three along the hopper at these x (part-local metres),
+	-- centred between the two rollers (sawCentre: y, z), turned by sawTurn (axis x, y, z and
+	-- degrees) so they spin in the rollers' plane (owner, 2026-12-22). Particles can't be
+	-- scaled from script, so the rings are the saw's own size.
+	sawX = { -0.35, 0.1, 0.55 },
+	sawCentre = { 0.589, -0.029 },
+	sawTurn = { 0, 1, 0, 90 },
+	sparkEvery = { 0.2, 0.55 },   -- seconds between bursts
+	sparkSpan = { -0.55, 0.75 },  -- along the rollers (part-local x, metres)
 }
 
 -- Big Fuel Tank: a part 7 blocks across and 12 long (three Wood Cable Spools). Holds one

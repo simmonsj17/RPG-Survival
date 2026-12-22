@@ -1,5 +1,16 @@
 [
 	{
+		"itemId": "9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc",
+		"quantity": 1,
+		"craftTime": 60,
+		"ingredientList": [
+			{ "quantity": 60, "itemId": "8aedf6c2-94e1-4506-89d4-a0227c552f1e" },
+			{ "quantity": 10, "itemId": "f152e4df-bc40-44fb-8d20-3b3ff70cdfe3" },
+			{ "quantity": 5, "itemId": "5530e6a0-4748-4926-b134-50ca9ecb9dcf" },
+			{ "quantity": 4, "itemId": "36335664-6e61-4d44-9876-54f9660a8565" }
+		]
+	},
+	{
 		"itemId": "dd441fa0-65c8-4e1c-a06b-fff74bc61d03",
 		"quantity": 1,
 		"craftTime": 60,

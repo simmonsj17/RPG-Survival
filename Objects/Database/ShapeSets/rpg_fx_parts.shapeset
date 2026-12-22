@@ -1,0 +1,26 @@
+{
+	"partList" : [
+		{
+			"box" : { "x" : 7, "y" : 2, "z" : 2 },
+			"color" : "ffffff",
+			"name" : "obj_rpg_recycler_roller_a",
+			"physicsMaterial" : "Metal",
+			"ratings" : {},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Renderable/rpg_recycler_roller_a.rend",
+			"showInInventory" : false,
+			"stackSize" : 1,
+			"uuid" : "72d055c1-2114-417d-91c1-b209513a8359"
+		},
+		{
+			"box" : { "x" : 7, "y" : 2, "z" : 2 },
+			"color" : "ffffff",
+			"name" : "obj_rpg_recycler_roller_b",
+			"physicsMaterial" : "Metal",
+			"ratings" : {},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Renderable/rpg_recycler_roller_b.rend",
+			"showInInventory" : false,
+			"stackSize" : 1,
+			"uuid" : "89b8a56c-057d-4493-a3a7-d48100bacc21"
+		}
+	]
+}
