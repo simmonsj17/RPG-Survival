@@ -24,7 +24,7 @@ dofile( "$CONTENT_DATA/Scripts/rpg/server/RpgNetStun.lua" )
 ---@class RpgGame : SurvivalGame
 RpgGame = class( SurvivalGame )
 
-RpgGame.BUILD = "smg-1"
+RpgGame.BUILD = "water-1"
 
 local TAG = "[RPG]"
 

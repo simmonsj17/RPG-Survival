@@ -515,10 +515,11 @@ RpgConfig.RECYCLER = {
 RpgConfig.FUEL_TANK = {
 	uuid = "dd441fa0-65c8-4e1c-a06b-fff74bc61d03",
 	slots = 50,
-	stackSize = 20, -- 50 x 20 = 1000 (Gasoline, Crude Oil and Chemicals all stack to 20)
+	stackSize = 20, -- 50 x 20 = 1000 (Gasoline, Crude Oil, Chemicals and Water all stack to 20)
 	accepts = {
 		"d4d68946-aa03-4b8f-b1af-96b81ad4e305", -- Gasoline
 		"1147e59d-6940-42b4-840b-07f05054f5e0", -- Crude Oil
 		"f74c2891-79a9-45e0-982e-4896651c2e25", -- Chemical
+		"869d4736-289a-4952-96cd-8a40117a2d28", -- Water (owner, 2026-12-23)
 	},
 }

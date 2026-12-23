@@ -1,9 +1,9 @@
 -- RpgFuelTank.lua
 -- Big Fuel Tank part (RpgConfig.FUEL_TANK). A vanilla-style consumable container
 -- (class( ConsumableContainer ): carrying, closing the menu) with 50 slots of 20 that
--- takes Gasoline, Crude Oil or Chemicals, one kind at a time: the server re-checks the
+-- takes Gasoline, Crude Oil, Chemicals or Water, one kind at a time: the server re-checks the
 -- contents every tick and narrows the filter to the fluid inside (RpgTank.lockedType),
--- opening it to all three again when empty. Vacuum pipe ports come from the shapeset.
+-- opening it to all four again when empty. Vacuum pipe ports come from the shapeset.
 -- Engines connect to it like a gas canister and burn its gasoline. The gauge screens on its
 -- sides use the vanilla container screen (UV frames 0-5, RpgTank.gaugeFrame).
 

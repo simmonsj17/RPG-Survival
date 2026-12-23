@@ -220,7 +220,7 @@ A fully automatic gun built from pipes, with a brush on the back. Craft it at a 
 ### Big Fuel Tank
 A large box tank in the style of the vanilla containers, as long as three Wood Cable Spools. Craft it at a Craftbot (unlocked from the start).
 
-- Holds **1000** Gasoline, Crude Oil or Chemicals, but only one kind at a time. Once it is empty it takes any of the three again.
+- Holds **1000** Gasoline, Crude Oil, Chemicals or Water, but only one kind at a time. Once it is empty it takes any of the four again.
 - A gauge on each side shows how full it is: five bars, one per 200.
 - Each square end has a vacuum pipe port near the top edge, so you can pump in one end and out the other.
 - Connect it to an engine like a gas canister to run the engine on its gasoline.
