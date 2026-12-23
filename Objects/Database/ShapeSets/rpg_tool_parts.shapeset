@@ -32,6 +32,17 @@
 			"showInInventory" : false,
 			"stackSize" : 1,
 			"uuid" : "a322eb14-62c9-4830-b258-62eb179a4b55"
+		},
+		{
+			"box" : { "x" : 2, "y" : 2, "z" : 2 },
+			"color" : "ffffff",
+			"name" : "obj_rpg_tool_bearing_smg",
+			"physicsMaterial" : "Metal",
+			"ratings" : {},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_bearing_smg_drop.rend",
+			"showInInventory" : false,
+			"stackSize" : 1,
+			"uuid" : "d034f974-c226-4494-b504-312df9feef74"
 		}
 	]
 }

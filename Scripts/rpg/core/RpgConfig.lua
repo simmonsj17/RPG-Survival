@@ -134,11 +134,35 @@ RpgConfig.NET_LAUNCHER = {
 -- given). Reaching the level unlocks the recipe for the world (vanilla's recipe unlocks
 -- are shared, so in co-op the first player there unlocks it for both); each player gets
 -- the yellow banner once, when they reach it (the key is a quest-style flag).
+-- Bearing SMG (owner, 2026-12-22): full auto, 19 damage a shot (the spudgun does 25),
+-- faster than the potato gatling (10/s), a 16-round magazine and a 1 s reload with a
+-- counter and reload bar on screen. Fires Bearing Rounds (its own item: vanilla bearings
+-- stack only to 20), 16 crafted from one Bearing. The server fires every shot (vanilla's
+-- customProjectileAttack) after checking the owner, the magazine and the fire rate, and
+-- spends the round itself.
+RpgConfig.BEARING_SMG = {
+	uuid = "dc90c3a5-ebec-4f11-982e-743fdadc609f",
+	proxyUuid = "d034f974-c226-4494-b504-312df9feef74",      -- stand-in part when dropped
+	roundsUuid = "5cc30487-12cf-4991-832d-76877be93139",     -- Bearing Rounds
+	projectileUuid = "5a8e1193-597b-4b88-b02b-75cd3dc05535", -- Projectiles/projectiles.projectileset
+	damage = 19,
+	shotsPerSecond = 12,
+	magazine = 16,
+	reloadSeconds = 1.0,
+	fireVelocity = 130,  -- m/s, the spudgun's
+	spread = 2.5,        -- degrees from the hip
+	aimSpread = 0.8,     -- degrees aiming
+	burstCredit = 2,     -- shots the server lets arrive together (network bunching)
+	maxStartDistance = 3, -- the client's muzzle must be this close to the character (metres)
+}
+
 RpgConfig.LEVEL_REWARDS = {
 	{ level = 5, key = "rpgBlueprint:netLauncher", uuid = "bb43c76b-4273-4da7-acfa-aee0a7ccb14b", name = "Shock Net Launcher" },
 	{ level = 8, key = "rpgBlueprint:thunderCleaver", uuid = "40436bdb-695f-4c7a-b53a-912ba4ba1aae", name = "Thunder Cleaver" },
 	{ level = 10, key = "rpgBlueprint:scrapfangPike", uuid = "d0c5731d-741e-4f83-8076-378ee30b7152", name = "Scrapfang Pike" },
 	{ level = 10, key = "rpgBlueprint:recycler", uuid = "9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc", name = "Recycler" },
+	{ level = 12, key = "rpgBlueprint:bearingSmg", uuid = "dc90c3a5-ebec-4f11-982e-743fdadc609f", name = "Bearing SMG" },
+	{ level = 12, key = "rpgBlueprint:bearingRounds", uuid = "5cc30487-12cf-4991-832d-76877be93139", name = "Bearing Rounds" },
 }
 -- Craftbot recipes open from the start.
 RpgConfig.START_RECIPES = { "dd441fa0-65c8-4e1c-a06b-fff74bc61d03" } -- Big Fuel Tank

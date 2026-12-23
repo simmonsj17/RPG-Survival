@@ -56,6 +56,25 @@
 				"file": "$CONTENT_DATA/Scripts/rpg/tools/RpgNetLauncher.lua"
 			},
 			"uuid": "bb43c76b-4273-4da7-acfa-aee0a7ccb14b"
+		},
+		{
+			"previewRenderable": "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Tools/Renderables/rpg_bearing_smg.rend",
+			"previewRotation": [
+				-1,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				1,
+				0
+			],
+			"script": {
+				"class": "RpgBearingSmg",
+				"file": "$CONTENT_DATA/Scripts/rpg/tools/RpgBearingSmg.lua"
+			},
+			"uuid": "dc90c3a5-ebec-4f11-982e-743fdadc609f"
 		}
 	]
 }

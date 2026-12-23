@@ -358,7 +358,9 @@ RpgUi.COIL_WIDTH, RpgUi.COIL_HEIGHT = 240, 28
 -- the tool notes the tick it was last held; the bar shows while that is recent
 RpgUi.coilSeenTick = RpgUi.coilSeenTick or nil
 
--- info = { charge, max, batteries, unlimited } or nil (hidden)
+-- info = { charge, max, batteries, unlimited } or nil (hidden). The Bearing SMG adds
+-- reload (0..1 while reloading: the bar fills gold with "Reloading"), reserveWord
+-- ("round" in place of batteries; with unlimited ammo the count still shows), low and icon.
 function RpgUi.buildCoil( info, screenWidth, screenHeight )
 	local w, h = RpgUi.COIL_WIDTH, RpgUi.COIL_HEIGHT
 	local root = panel( "RpgCoil", "PanelEmpty", 0, 0, w, h )
@@ -370,34 +372,56 @@ function RpgUi.buildCoil( info, screenWidth, screenHeight )
 	end
 	local max = math.max( info.max or 1, 1 )
 	local charge = math.max( 0, math.min( info.charge or 0, max ) )
-	local fraction = info.unlimited and 1 or charge / max
+	local fraction = ( info.unlimited and not info.reserveWord ) and 1 or charge / max
 	local barFill = fillWidth( RpgUi.HUD_BAR_INNER, fraction )
 	local caption, colour
-	if info.unlimited then
+	local reloading = info.reload ~= nil
+	if reloading then
+		fraction = math.max( 0, math.min( 1, info.reload ) )
+		barFill = fillWidth( RpgUi.HUD_BAR_INNER, fraction )
+		caption, colour = "Reloading", GOLD
+	elseif info.unlimited and not info.reserveWord then
 		caption, colour = "Unlimited", WHITE
 	elseif charge > 0 then
 		caption, colour = charge .. " / " .. max, WHITE
-	elseif ( info.batteries or 0 ) > 0 then
+	elseif info.unlimited or ( info.batteries or 0 ) > 0 then
 		caption, colour = "Empty - " .. ( info.loadHint or "hit to load" ), GOLD
 	else
-		caption, colour = "Empty - no batteries", RED
+		caption, colour = "Empty - no " .. ( info.reserveWord and ( info.reserveWord .. "s" ) or "batteries" ), RED
 	end
 	local bar = panel( "RpgCoilBar", "StatusPanelBg", 14, 1, 150, 26, {
 		panel( "RpgCoilInset", "StatusPanelBgInset", 17, 3, 130, 20 ),
 	} )
-	local low = not info.unlimited and charge <= RpgUi.COIL_LOW
-	local fill = image( "RpgCoilFill", low and "rpg_coil_fill_low.png" or "rpg_coil_fill.png", 19, 5, math.max( barFill, 1 ), 16 )
-	fill.Visible = barFill > 0
-	bar.Childs[2] = fill
-	bar.Childs[3] = text( "RpgCoilText", caption, 17, 4, 130, 18, { font = "SM_TextTiny", align = "Center", colour = colour, shadow = true } )
+	local low = reloading or ( ( info.reserveWord or not info.unlimited ) and charge <= ( info.low or RpgUi.COIL_LOW ) )
+	local fillImage = low and "rpg_coil_fill_low.png" or "rpg_coil_fill.png"
+	if info.chunks then
+		-- one chunk per round (owner, 2026-12-22); while reloading they fill up in gold
+		local n = max
+		local lit = reloading and math.floor( fraction * n + 1e-6 ) or charge
+		local gap = 1
+		local cw = math.max( 1, math.floor( ( RpgUi.HUD_BAR_INNER - ( n - 1 ) * gap ) / n ) )
+		local x0 = 19 + math.floor( ( RpgUi.HUD_BAR_INNER - ( n * cw + ( n - 1 ) * gap ) ) / 2 )
+		for i = 1, n do
+			local chunk = image( "RpgCoilChunk" .. i, fillImage, x0 + ( i - 1 ) * ( cw + gap ), 5, cw, 16 )
+			chunk.Visible = i <= lit
+			bar.Childs[#bar.Childs + 1] = chunk
+		end
+	else
+		local fill = image( "RpgCoilFill", fillImage, 19, 5, math.max( barFill, 1 ), 16 )
+		fill.Visible = barFill > 0
+		bar.Childs[#bar.Childs + 1] = fill
+	end
+	bar.Childs[#bar.Childs + 1] = text( "RpgCoilText", caption, 17, 4, 130, 18, { font = "SM_TextTiny", align = "Center", colour = colour, shadow = true } )
 	root.Childs[1] = bar
 	local circle = panel( "RpgCoilCircle", "StatusPanelBgIcon", 0, 0, 28, 28, {
-		image( "RpgCoilBolt", "rpg_coil_bolt.png", 5, 5, 18, 18 ),
+		image( "RpgCoilBolt", info.icon or "rpg_coil_bolt.png", 5, 5, 18, 18 ),
 	} )
 	root.Childs[2] = circle
 	if not info.unlimited then
 		local n = info.batteries or 0
-		root.Childs[3] = text( "RpgCoilBatteries", n == 1 and "1 battery" or ( n .. " batteries" ), 170, 6, 70, 18,
+		local word = info.reserveWord
+		local label = word and ( n .. " " .. word .. ( n == 1 and "" or "s" ) ) or ( n == 1 and "1 battery" or ( n .. " batteries" ) )
+		root.Childs[3] = text( "RpgCoilBatteries", label, 170, 6, 70, 18,
 			{ font = "SM_TextTiny", colour = n > 0 and WHITE or GREY, shadow = true } )
 	end
 	return root

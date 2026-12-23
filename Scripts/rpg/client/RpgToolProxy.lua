@@ -19,6 +19,7 @@ RpgToolProxy.PROXIES = {
 	[RpgConfig.THROW_HAMMER.uuid] = "38cf449e-15cc-4319-90d4-2e5a19e33e06",
 	[RpgConfig.PIKE.uuid] = "d29f556a-97ab-41ad-a0d2-e114e8aedbe5",
 	[RpgConfig.NET_LAUNCHER.uuid] = RpgConfig.NET_LAUNCHER.proxyUuid,
+	[RpgConfig.BEARING_SMG.uuid] = RpgConfig.BEARING_SMG.proxyUuid,
 }
 
 function RpgToolProxy.lookup( toolUuid )

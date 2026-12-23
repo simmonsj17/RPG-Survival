@@ -44,6 +44,25 @@
 		]
 	},
 	{
+		"itemId": "dc90c3a5-ebec-4f11-982e-743fdadc609f",
+		"quantity": 1,
+		"craftTime": 40,
+		"ingredientList": [
+			{ "quantity": 40, "itemId": "8aedf6c2-94e1-4506-89d4-a0227c552f1e" },
+			{ "quantity": 6, "itemId": "f152e4df-bc40-44fb-8d20-3b3ff70cdfe3" },
+			{ "quantity": 3, "itemId": "5530e6a0-4748-4926-b134-50ca9ecb9dcf" },
+			{ "quantity": 10, "itemId": "4a1b886b-913e-4aad-b5b6-6e41b0db23a6" }
+		]
+	},
+	{
+		"itemId": "5cc30487-12cf-4991-832d-76877be93139",
+		"quantity": 16,
+		"craftTime": 3,
+		"ingredientList": [
+			{ "quantity": 1, "itemId": "4a1b886b-913e-4aad-b5b6-6e41b0db23a6" }
+		]
+	},
+	{
 		"itemId": "d0c5731d-741e-4f83-8076-378ee30b7152",
 		"quantity": 1,
 		"craftTime": 25,

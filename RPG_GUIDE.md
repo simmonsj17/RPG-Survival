@@ -35,8 +35,9 @@ Reaching these levels unlocks a **blueprint** at the Craftbot, with a yellow ban
 | 5 | Shock Net Launcher |
 | 8 | Thunder Cleaver |
 | 10 | Scrapfang Pike, Recycler |
+| 12 | Bearing SMG, Bearing Rounds |
 
-Blueprints are shared by the world, like the base game's: in co-op, the first player to reach the level unlocks it for everyone, and each player still sees the banner when they get there. The three weapons are tools, so like the vanilla tools they stay in your inventory when you die (the Recycler is a part and drops like any other).
+Blueprints are shared by the world, like the base game's: in co-op, the first player to reach the level unlocks it for everyone, and each player still sees the banner when they get there. The weapons are tools, so like the vanilla tools they stay in your inventory when you die (the Recycler is a part and drops like any other).
 
 ### XP needed (total)
 
@@ -205,6 +206,15 @@ Fires an electric net. Craft it at a Craftbot once its blueprint unlocks at **le
 - **Right click:** aim, like the spudgun.
 - **Batteries:** each battery gives 5 shots, loaded automatically when the launcher is empty. The bar above your hotbar shows the shots left while you hold it. There's a short reload between shots.
 
+### Bearing SMG
+A fully automatic gun built from pipes, with a brush on the back. Craft it at a Craftbot once its blueprint unlocks at **level 12**. Held like the spudgun.
+
+- **Hold left click:** fire steel bearings, 12 a second, **19 damage** each (the spudgun does 25). Marksman skills (ranged damage, critical shots, Ammo Saver) work with it.
+- **Magazine:** 16 rounds, then it reloads for **1 second**. Press **R** to reload early.
+- **Right click:** aim, like the spudgun; shots spread less while aiming.
+- **On screen:** while you hold it, the bar above your hotbar has one chunk per round left in the magazine (with the count, e.g. 12 / 16) and shows how many Bearing Rounds you carry. The magazine never holds more than you carry. While reloading the chunks fill up gold and it says "Reloading".
+- **Ammo: Bearing Rounds**, small orange bearings (that's what it fires; they clank off metal). Bearings only stack to 20, so the SMG has its own ammo: one Bearing makes 16 rounds (a full magazine) at the Craftbot, and rounds stack to 256. With ammo use turned off in the world settings, it fires without rounds but still reloads.
+
 ## Parts
 
 ### Big Fuel Tank
@@ -238,6 +248,8 @@ Any Craftbot (every level) has these at the end of its list. The Big Fuel Tank i
 | Thunder Cleaver | 50 Metal Block, 8 Circuit Board, 4 Component Kit, 8 Battery | 45 s |
 | Scrapfang Pike | 30 Scrap Metal, 20 Wood Block, 2 Component Kit, 2 Glue | 25 s |
 | Recycler | 60 Metal Block, 10 Circuit Board, 5 Component Kit, 4 Glue | 60 s |
+| Bearing SMG | 40 Metal Block, 6 Circuit Board, 3 Component Kit, 10 Bearing | 40 s |
+| Bearing Rounds (16) | 1 Bearing | 3 s |
 
 ## Reset (respec)
 

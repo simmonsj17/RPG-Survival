@@ -20,6 +20,12 @@
             <Index name="9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc">
                 <Frame point="384 0"/>
             </Index>
+            <Index name="dc90c3a5-ebec-4f11-982e-743fdadc609f">
+                <Frame point="480 0"/>
+            </Index>
+            <Index name="5cc30487-12cf-4991-832d-76877be93139">
+                <Frame point="576 0"/>
+            </Index>
         </Group>
     </Resource>
 </MyGUI>

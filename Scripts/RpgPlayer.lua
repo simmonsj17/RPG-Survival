@@ -506,6 +506,18 @@ function RpgPlayer.sv_e_rpgDevNet( self, _, networkSender )
 	sm.container.endTransaction()
 end
 
+-- TEST ONLY: host gives themselves a Bearing SMG and 64 rounds (RpgGame /rpgsmg).
+function RpgPlayer.sv_e_rpgDevSmg( self, _, networkSender )
+	if networkSender ~= nil then
+		return
+	end
+	local inventory = self.player:getInventory()
+	sm.container.beginTransaction()
+	sm.container.collect( inventory, sm.uuid.new( RpgConfig.BEARING_SMG.uuid ), 1, true )
+	sm.container.collect( inventory, sm.uuid.new( RpgConfig.BEARING_SMG.roundsUuid ), 64, true )
+	sm.container.endTransaction()
+end
+
 -- TEST ONLY: host gives themselves a Big Fuel Tank (RpgGame /rpgtank).
 function RpgPlayer.sv_e_rpgDevTank( self, _, networkSender )
 	if networkSender ~= nil then
@@ -957,7 +969,18 @@ local function clRenderCoil( self, st, w, h )
 		pcall( function()
 			batteries = sm.container.totalQuantity( self.player:getInventory(), sm.uuid.new( RpgConfig.THROW_HAMMER.batteryUuid ) )
 		end )
-		if RpgUi.coilKind == "net" then
+		if RpgUi.coilKind == "smg" then
+			-- Bearing SMG: rounds in the magazine, reload bar, Bearing Rounds carried
+			local smg = RpgUi.smgInfo or {}
+			local rounds = 0
+			pcall( function()
+				rounds = sm.container.totalQuantity( self.player:getInventory(), sm.uuid.new( RpgConfig.BEARING_SMG.roundsUuid ) )
+			end )
+			local ammoOk, ammoOn = pcall( sm.game.getEnableAmmoConsumption )
+			info = { charge = smg.mag or 0, max = smg.max or RpgConfig.BEARING_SMG.magazine, batteries = rounds,
+				unlimited = not ( ammoOk and ammoOn ), reload = smg.reload, reserveWord = "round", low = 4,
+				icon = "rpg_smg_round.png", loadHint = "press R", chunks = true }
+		elseif RpgUi.coilKind == "net" then
 			info = { charge = st.snapshot.netCharge or 0, max = RpgConfig.NET_LAUNCHER.shotsPerBattery,
 				batteries = batteries, unlimited = ok and limited == false, loadHint = "fire to load" }
 			-- the launcher clicks empty instead of asking the server
@@ -967,7 +990,8 @@ local function clRenderCoil( self, st, w, h )
 				batteries = batteries, unlimited = ok and limited == false }
 		end
 	end
-	local key = info and ( w .. "x" .. h .. ":" .. tostring( RpgUi.coilKind ) .. ":" .. info.charge .. ":" .. info.batteries .. ":" .. tostring( info.unlimited ) ) or "hidden"
+	local key = info and ( w .. "x" .. h .. ":" .. tostring( RpgUi.coilKind ) .. ":" .. info.charge .. ":" .. info.batteries .. ":" .. tostring( info.unlimited )
+		.. ":" .. ( info.reload and math.floor( info.reload * 20 ) or -1 ) ) or "hidden"
 	if key ~= st.coilKey then
 		st.coilKey = key
 		st.coilGui:render( RpgUi.buildCoil( info, w, h ) )

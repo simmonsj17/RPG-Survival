@@ -286,6 +286,16 @@ end
 
 -- Everyone: the pike is fully charged. The glint plays at the spear tip (our pejnt_barrel
 -- joint), or in front of the chest if the bone cannot be read.
+function RpgPike.cl_rpgPikeCritShine( self, point )
+	local ok = pcall( function() return point.x + point.y + point.z end )
+	if not ok then
+		return
+	end
+	if RpgFx then
+		RpgFx.play( SHINE_EFFECT, point, cfg().shineSeconds )
+	end
+end
+
 function RpgPike.cl_rpgPikeShine( self )
 	local character = ownerCharacter( self )
 	if not character then
@@ -434,8 +444,10 @@ function RpgPike.server_onFixedUpdate( self )
 	local crit
 	damage, crit = RpgPike.critDamage( damage, ownerMods( owner ), RpgPike.random() )
 	if crit then
-		-- the full-charge glint, out at the spear tip
-		pcall( sm.effect.playEffect, SHINE_EFFECT, eye + character.direction * ( cfg().reach * 0.8 ) )
+		-- the full-charge glint, out at the spear tip. Played on each client through RpgFx,
+		-- which stops it: sm.effect.playEffect from the server never stopped its looping
+		-- sparkle, and its light stayed lit (owner, 2026-12-22)
+		self.network:sendToClients( "cl_rpgPikeCritShine", eye + character.direction * ( cfg().reach * 0.8 ) )
 	end
 	sm.melee.meleeAttack( melee_sledgehammer, damage, eye, character.direction * cfg().reach, owner )
 end

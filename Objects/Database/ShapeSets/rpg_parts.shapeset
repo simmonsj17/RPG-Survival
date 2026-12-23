@@ -1,6 +1,24 @@
 {
 	"partList" : [
 		{
+			"color" : "8a8f96",
+			"cylinder" : { "axis" : "Z", "depth" : 1, "diameter" : 1 },
+			"flammable" : false,
+			"name" : "obj_rpg_bearing_rounds",
+			"physicsMaterial" : "Metal",
+			"ratings" : {
+				"buoyancy" : 1,
+				"density" : 4,
+				"durability" : 4,
+				"friction" : 3
+			},
+			"renderable" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Renderable/rpg_small_bearing.rend",
+			"rotationSet" : "PropZ",
+			"stackSize" : 256,
+			"sticky" : "-Z",
+			"uuid" : "5cc30487-12cf-4991-832d-76877be93139"
+		},
+		{
 			"color" : "c52319",
 			"flammable" : false,
 			"hull" : {

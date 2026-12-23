@@ -1,3 +1,28 @@
 {
-    "projectiles": []
+	"projectiles": [
+		{
+			"ammo" : { "cost" : 1, "uuid" : "5cc30487-12cf-4991-832d-76877be93139" },
+			"attachedEffect" : "",
+			"audiomass" : 60.0,
+			"destroyAttachedEffectOnHit" : true,
+			"destruction" : { "destructionLevels" : [ { "damage" : 10000.0, "qualityLevel" : 1 } ] },
+			"effect" : "Projectile - Hit",
+			"effectmaterial" : "Metal",
+			"enableGravity" : true,
+			"enableImpactEffect" : true,
+			"friction" : 0.2,
+			"hitOnTimeout" : false,
+			"ignoreDirectionalRotation" : false,
+			"ignoreInitialCollisions" : false,
+			"mass" : 2.0,
+			"mesh" : "$CONTENT_24e93916-ee54-4aa7-b04b-11f7ccc1cf47/Objects/Renderable/rpg_small_bearing.rend",
+			"name" : "rpg_bearing_round",
+			"radius" : 0.1,
+			"spin" : 12.0,
+			"spinAxis" : [ 0.0, 1.0, 0.0 ],
+			"spinVec" : [ 0.0, 12.0, 0.0 ],
+			"useLegacyAttachedEffect" : true,
+			"uuid" : "5a8e1193-597b-4b88-b02b-75cd3dc05535"
+		}
+	]
 }

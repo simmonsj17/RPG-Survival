@@ -24,7 +24,7 @@ dofile( "$CONTENT_DATA/Scripts/rpg/server/RpgNetStun.lua" )
 ---@class RpgGame : SurvivalGame
 RpgGame = class( SurvivalGame )
 
-RpgGame.BUILD = "recycler-1"
+RpgGame.BUILD = "smg-1"
 
 local TAG = "[RPG]"
 
@@ -183,6 +183,7 @@ function RpgGame.bindChatCommands( self )
 		sm.game.bindChatCommand( "/rpgnet", {}, "cl_onChatCommand", "[RPG test] Give yourself a Shock Net Launcher (host only)" )
 		sm.game.bindChatCommand( "/rpgtank", {}, "cl_onChatCommand", "[RPG test] Give yourself a Big Fuel Tank (host only)" )
 		sm.game.bindChatCommand( "/rpgrecycler", {}, "cl_onChatCommand", "[RPG test] Give yourself a Recycler (host only)" )
+		sm.game.bindChatCommand( "/rpgsmg", {}, "cl_onChatCommand", "[RPG test] Give yourself a Bearing SMG and 64 Bearing Rounds (host only)" )
 		sm.game.bindChatCommand( "/rpgpikepose", { { "string", "pose", true } }, "cl_onChatCommand", "[RPG test] Freeze the pike's first-person arms: idle, jab, draw, lunge, sprint, off" )
 		sm.game.bindChatCommand( "/rpgbattery", { { "int", "amount", true } }, "cl_onChatCommand", "[RPG test] Give yourself batteries, default 10 (host only)" )
 		sm.game.bindChatCommand( "/rpghammersize", {}, "cl_onChatCommand", "[RPG test] Next size for the thrown hammer" )
@@ -229,6 +230,8 @@ function RpgGame.cl_onChatCommand( self, params )
 		self.network:sendToServer( "sv_rpgDevTank" )
 	elseif cmd == "/rpgrecycler" then
 		self.network:sendToServer( "sv_rpgDevRecycler" )
+	elseif cmd == "/rpgsmg" then
+		self.network:sendToServer( "sv_rpgDevSmg" )
 	elseif cmd == "/rpgbattery" then
 		self.network:sendToServer( "sv_rpgDevBattery", { amount = params[2] } )
 	elseif cmd == "/rpgxp" then
@@ -281,6 +284,13 @@ function RpgGame.sv_rpgDevPike( self, _, sender )
 end
 
 -- TEST ONLY: host gives themselves a Shock Net Launcher.
+function RpgGame.sv_rpgDevSmg( self, _, sender )
+	if sender == nil or not sm.exists( sender ) or sender ~= sm.player.getHostPlayer() then
+		return
+	end
+	sm.event.sendToPlayer( sender, "sv_e_rpgDevSmg" )
+end
+
 function RpgGame.sv_rpgDevNet( self, _, sender )
 	if sender == nil or not sm.exists( sender ) or sender ~= sm.player.getHostPlayer() then
 		return

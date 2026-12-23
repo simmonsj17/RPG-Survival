@@ -31,6 +31,8 @@ RpgCrafting.ITEMS = {
 	"40436bdb-695f-4c7a-b53a-912ba4ba1aae", -- Thunder Cleaver
 	"d0c5731d-741e-4f83-8076-378ee30b7152", -- Scrapfang Pike
 	"9a0eb38b-cd2b-4f8b-8b86-a9f6e75973cc", -- Recycler
+	"dc90c3a5-ebec-4f11-982e-743fdadc609f", -- Bearing SMG
+	"5cc30487-12cf-4991-832d-76877be93139", -- Bearing Rounds
 }
 
 local function exists( uid )
